@@ -2,7 +2,7 @@
 
 .idcard-sheet {
   display: inline-flex;
-  gap: 20px;
+  gap: 18px;
   flex-wrap: wrap;
   justify-content: center;
   align-items: flex-start;
@@ -405,17 +405,17 @@
   }
 
   .print-grid-a4 {
-    display: grid !important;
-    grid-template-columns: repeat(2, max-content) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
     gap: 8mm 14mm !important;
     justify-content: center !important;
-    align-content: start !important;
+    align-content: flex-start !important;
   }
 
   .idcard-sheet {
     display: inline-flex !important;
     flex-wrap: nowrap !important;
-    gap: 0 !important;
+    gap: 6mm !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
