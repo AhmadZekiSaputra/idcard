@@ -837,11 +837,15 @@
       }
     };
 
-    // PREVIEW & PRINT
+    // PREVIEW & PRINT (Back on Left, Front on Right, locked inside .idcard-print-slot)
     function renderCardPairHtml(card, side = 'both') {
       let html = '<div class="idcard-sheet">';
-      if (side === 'both' || side === 'front') html += R.renderFront(card, currentSettings);
-      if (side === 'both' || side === 'back') html += R.renderBack(currentSettings);
+      if (side === 'both' || side === 'back') {
+        html += `<div class="idcard-print-slot">${R.renderBack(currentSettings)}</div>`;
+      }
+      if (side === 'both' || side === 'front') {
+        html += `<div class="idcard-print-slot">${R.renderFront(card, currentSettings)}</div>`;
+      }
       html += '</div>';
       return html;
     }
@@ -865,16 +869,16 @@
     document.getElementById('btnPrintNow').addEventListener('click', () => {
       if (!activePreviewCard) return;
       const side = document.getElementById('printSide').value;
-      document.getElementById('printContainer').innerHTML = renderCardPairHtml(activePreviewCard, side);
+      document.getElementById('printContainer').innerHTML =
+        `<div class="print-grid-a4">${renderCardPairHtml(activePreviewCard, side)}</div>`;
       window.print();
     });
 
     document.getElementById('btnBulkPrint').addEventListener('click', () => {
       const selected = allCards.filter((c) => selectedIds.has(c.id));
       if (!selected.length) return;
-      document.getElementById('printContainer').innerHTML = selected
-        .map((c) => renderCardPairHtml(c, 'both'))
-        .join('');
+      document.getElementById('printContainer').innerHTML =
+        `<div class="print-grid-a4">${selected.map((c) => renderCardPairHtml(c, 'both')).join('')}</div>`;
       window.print();
     });
 
