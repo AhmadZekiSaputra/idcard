@@ -538,26 +538,21 @@
   }
 
   @media print {
-    .idcard-back-frame {
-      border: none !important;
-      outline: none !important;
-      box-shadow: none !important;
+    .idcard-front {
       overflow: hidden !important;
-      background-color: #ffffff !important;
+      background-color: #000000 !important;
     }
 
-    .idcard-back-bg {
-      position: absolute !important;
-      inset: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
-      display: block !important;
-      margin: 0 !important;
-      padding: 0 !important;
+    .idcard-front-top-bg {
+      left: -2px !important;
+      width: calc(100% + 4px) !important;
     }
 
     .idcard-frame {
       overflow: hidden !important;
+      background-color: #000000 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
     }
   }
 }
