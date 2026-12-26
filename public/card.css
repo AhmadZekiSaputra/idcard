@@ -12,12 +12,12 @@
   width: 324px; /* 54mm * 6 = 324px */
   height: 513.6px; /* 85.6mm * 6 = 513.6px */
   background: #000000;
-  padding: 10px;
+  padding: 11px;
   box-sizing: border-box;
   position: relative;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
   flex-shrink: 0;
-  font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+  font-family: 'Montserrat', 'Segoe UI', Arial, Helvetica, sans-serif;
   -webkit-print-color-adjust: exact !important;
   print-color-adjust: exact !important;
 }
@@ -52,35 +52,35 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 12px 14px 16px;
+  padding: 12px 12px 14px;
   box-sizing: border-box;
 }
 
 .idcard-logo-top {
-  width: 66px;
-  height: 66px;
+  width: 64px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .idcard-company-title {
-  font-size: 13.5px;
+  font-size: 12.8px;
   font-weight: 800;
   color: #000000;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.3px;
   text-align: center;
   text-transform: uppercase;
-  margin-bottom: 10px;
+  margin-bottom: 11px;
   line-height: 1.15;
 }
 
 .idcard-photo-box {
-  width: 122px;
+  width: 124px;
   height: 132px;
   border-radius: 22px;
-  border: 3px solid #000000;
+  border: 2.8px solid #000000;
   background: linear-gradient(180deg, #dff2fc 0%, #c8e9fa 65%, #9fd347 100%);
   overflow: hidden;
   display: flex;
@@ -99,27 +99,26 @@
 }
 
 .idcard-employee-name {
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 700;
   color: #000000;
   text-transform: uppercase;
-  letter-spacing: 1.3px;
+  letter-spacing: 2.1px;
   text-align: center;
   border-bottom: 1.6px solid #000000;
   padding-bottom: 2px;
-  margin-bottom: 8px;
+  margin-bottom: 9px;
   max-width: 96%;
   word-break: break-word;
 }
 
 .idcard-details-table {
-  width: 86%;
-  font-size: 10.5px;
+  width: 84%;
+  font-size: 10.2px;
   font-weight: 700;
   color: #111111;
-  letter-spacing: 0.6px;
-  line-height: 1.55;
-  margin-bottom: auto;
+  line-height: 1.65;
+  margin-bottom: 10px;
 }
 
 .idcard-detail-row {
@@ -131,10 +130,11 @@
   width: 88px;
   flex-shrink: 0;
   text-transform: uppercase;
+  letter-spacing: 0.4px;
 }
 
 .idcard-detail-colon {
-  width: 12px;
+  width: 14px;
   flex-shrink: 0;
   text-align: center;
 }
@@ -142,6 +142,7 @@
 .idcard-detail-value {
   flex: 1;
   text-transform: uppercase;
+  letter-spacing: 1.6px;
   word-break: break-word;
 }
 
@@ -150,13 +151,14 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  padding: 0 4px 4px;
+  padding: 0 2px 2px;
   box-sizing: border-box;
-  margin-top: 6px;
+  margin-top: auto;
+  margin-bottom: 4px;
 }
 
 .idcard-pjo-block {
-  width: 52%;
+  width: 54%;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -164,38 +166,39 @@
 }
 
 .idcard-pjo-title {
-  font-size: 7.4px;
-  font-weight: 600;
+  font-size: 7.2px;
+  font-weight: 500;
   color: #000000;
   text-transform: uppercase;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.1px;
   margin-bottom: 2px;
   white-space: nowrap;
 }
 
 .idcard-pjo-sig-area {
   position: relative;
-  height: 44px;
-  width: 115px;
+  height: 54px;
+  width: 130px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .idcard-pjo-sig-img {
-  max-height: 42px;
-  max-width: 110px;
+  max-height: 52px;
+  max-width: 126px;
   object-fit: contain;
   position: relative;
   z-index: 2;
 }
 
 .idcard-pjo-name {
-  font-size: 8.5px;
-  font-weight: 600;
+  font-size: 8.2px;
+  font-weight: 500;
   color: #000000;
   text-transform: uppercase;
   margin-top: 1px;
+  letter-spacing: 0.2px;
 }
 
 .idcard-safety-block {
