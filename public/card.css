@@ -117,8 +117,8 @@
   font-size: 10.2px;
   font-weight: 700;
   color: #111111;
-  line-height: 1.65;
-  margin-bottom: 10px;
+  line-height: 1.6;
+  margin-bottom: 4px;
 }
 
 .idcard-detail-row {
@@ -153,7 +153,7 @@
   align-items: flex-end;
   padding: 0 2px 2px;
   box-sizing: border-box;
-  margin-top: auto;
+  margin-top: 6px;
   margin-bottom: 4px;
 }
 
