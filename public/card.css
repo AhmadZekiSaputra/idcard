@@ -26,7 +26,6 @@
 }
 
 /* Exact ID Card Front & Back Styling (CR80 Portrait 54mm x 85.6mm scaled cleanly) */
-
 .idcard-sheet {
   display: inline-flex;
   gap: 18px;
@@ -34,6 +33,16 @@
   justify-content: center;
   align-items: flex-start;
   background-color: transparent;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.idcard-print-slot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 324px;
+  height: 513.6px;
+  position: relative;
 }
 
 .idcard-frame {
@@ -400,14 +409,9 @@
   line-height: 1.35;
 }
 
-/* SCREEN RESPONSIVE PREVIEW */
-.idcard-print-slot {
-  display: inline-block;
-  flex-shrink: 0;
-  width: 324px;
-  height: 513.6px;
-}
-
+/* =========================================================
+   SCREEN RESPONSIVE PREVIEW (Tablet & HP)
+   ========================================================= */
 @media screen and (max-width: 740px) {
   .idcard-sheet {
     flex-direction: column;
@@ -428,13 +432,29 @@
   }
 }
 
-/* PRINT STYLES - Locked CR80 (54mm x 85.6mm) in A4 Landscape */
+@media screen and (max-width: 360px) {
+  .idcard-print-slot {
+    width: 243px;
+    height: 385.2px;
+  }
+
+  .idcard-frame,
+  .idcard-back-frame {
+    transform: scale(0.75);
+    transform-origin: top left;
+  }
+}
+
+/* =========================================================
+   PRINT STYLES - Locked CR80 (54mm x 85.6mm) in A4 Landscape
+   ========================================================= */
 @media print {
   @page {
     size: A4 landscape;
     margin: 8mm;
   }
 
+  /* Diperbaiki dari `- {` menjadi `* {` */
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
@@ -471,6 +491,7 @@
 
   .idcard-sheet {
     display: inline-flex !important;
+    flex-direction: row !important;
     flex-wrap: nowrap !important;
     gap: 5mm !important;
     break-inside: avoid !important;
