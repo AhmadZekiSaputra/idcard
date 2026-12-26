@@ -11,7 +11,7 @@
   --idc-safety-green: #0c7e29;
   --idc-photo-bg: linear-gradient(180deg, #dff2fc 0%, #c8e9fa 65%, #9fd347 100%);
 
-  /* Base CR80 scaled at 6x */
+  /* Base CR80 scaled at 6x (54mm x 85.6mm) */
   --idc-base-w: 324px;
   --idc-base-h: 513.6px;
   --idc-scale: 1;
@@ -40,7 +40,7 @@
   box-sizing: border-box;
 }
 
-/* Slot responsif: ukuran layout mengikuti --idc-scale agar tidak ada garis putih/potongan */
+/* Slot responsif: ukuran layout mengikuti --idc-scale agar tidak ada celah/potongan */
 .idcard-print-slot {
   display: inline-block;
   flex-shrink: 0;
@@ -76,9 +76,11 @@
 
 /* FRONT CARD */
 .idcard-front {
-  width: 100%;
-  height: 100%;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  margin: -1px;
   background-color: var(--idc-white) !important;
+  box-sizing: border-box;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -86,15 +88,24 @@
   align-items: center;
 }
 
-/* Paksa background melengkung menempel penuh tanpa celah putih */
+/* Tarik background atas melengkung melewati tepi agar tidak menyisakan garis putih */
 .idcard-front-top-bg {
   position: absolute;
-  inset: 0 0 auto 0;
-  width: 100%;
-  height: 292px;
+  top: -2px;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: 294px;
+  max-width: none;
   object-fit: cover;
   z-index: 0;
   pointer-events: none;
+}
+
+.idcard-front-top-bg svg,
+.idcard-front-top-bg img {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .idcard-front-content {
@@ -438,7 +449,7 @@
 }
 
 /* =========================================================
-   PRINT STYLES - CR80 (54mm x 85.6mm) Tanpa Garis Putih
+   PRINT STYLES - CR80 (54mm x 85.6mm) in A4 Landscape
    ========================================================= */
 @media print {
   @page {
@@ -487,7 +498,6 @@
     gap: 5mm !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
-    /* 54mm / 324px ≈ 0.1667mm/px -> skala cetak pas CR80 */
     --idc-scale: 0.6766;
   }
 
@@ -502,13 +512,23 @@
     background-color: var(--idc-white) !important;
   }
 
-  .idcard-frame,
-  .idcard-back-frame {
+  .idcard-frame {
+    padding: 9px !important;
+    background-color: var(--idc-black) !important;
     box-shadow: none !important;
     margin: 0 !important;
   }
 
+  .idcard-front {
+    width: calc(100% + 2px) !important;
+    height: calc(100% + 2px) !important;
+    margin: -1px !important;
+    box-shadow: inset 0 0 0 1px var(--idc-black) !important;
+  }
+
   .idcard-back-frame {
+    box-shadow: none !important;
+    margin: 0 !important;
     border: none !important;
   }
 }
