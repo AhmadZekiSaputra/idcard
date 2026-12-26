@@ -99,6 +99,14 @@ function renderIdCardFront(card, settings = {}) {
 
   const sigHtml = renderSignatureAndStamp(settings);
 
+  const namaText = (card.nama || 'NAMA KARYAWAN').trim();
+  let nameStyle = '';
+  if (namaText.length > 28) {
+    nameStyle = 'font-size: 10.5px; letter-spacing: 0.8px;';
+  } else if (namaText.length > 21) {
+    nameStyle = 'font-size: 11.8px; letter-spacing: 1.3px;';
+  }
+
   return `
     <div class="idcard-frame">
       <div class="idcard-front">
@@ -118,7 +126,7 @@ function renderIdCardFront(card, settings = {}) {
             ${photoHtml}
           </div>
 
-          <div class="idcard-employee-name">${escapeHtml(card.nama || 'NAMA KARYAWAN')}</div>
+          <div class="idcard-employee-name" style="${nameStyle}">${escapeHtml(namaText)}</div>
 
           <div class="idcard-details-table">
             <div class="idcard-detail-row">

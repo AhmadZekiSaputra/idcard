@@ -281,7 +281,7 @@
   overflow: hidden;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
   flex-shrink: 0;
-  font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+  font-family: 'Montserrat', 'Segoe UI', Arial, Helvetica, sans-serif;
   -webkit-print-color-adjust: exact !important;
   print-color-adjust: exact !important;
 }
@@ -374,12 +374,35 @@
   line-height: 1.35;
 }
 
-/* PRINT STYLES - Locked CR80 (54mm x 85.6mm) in A4 Landscape 2x2 Grid */
+/* SCREEN RESPONSIVE PREVIEW */
 .idcard-print-slot {
   display: inline-block;
   flex-shrink: 0;
+  width: 324px;
+  height: 513.6px;
 }
 
+@media screen and (max-width: 740px) {
+  .idcard-sheet {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .idcard-print-slot {
+    width: 275px;
+    height: 436px;
+    overflow: hidden;
+  }
+
+  .idcard-frame,
+  .idcard-back-frame {
+    transform: scale(0.8487);
+    transform-origin: top left;
+  }
+}
+
+/* PRINT STYLES - Locked CR80 (54mm x 85.6mm) in A4 Landscape */
 @media print {
   @page {
     size: A4 landscape;
