@@ -1,0 +1,387 @@
+/* Exact ID Card Front & Back Styling (CR80 Portrait 54mm x 85.6mm scaled cleanly) */
+
+.idcard-sheet {
+  display: inline-flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.idcard-frame {
+  width: 324px; /* 54mm * 6 = 324px */
+  height: 513.6px; /* 85.6mm * 6 = 513.6px */
+  background: #000000;
+  padding: 10px;
+  box-sizing: border-box;
+  position: relative;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+  font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+/* FRONT CARD */
+.idcard-front {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.idcard-front-top-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 280px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.idcard-front-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 14px 16px;
+  box-sizing: border-box;
+}
+
+.idcard-logo-top {
+  width: 66px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.idcard-company-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #000000;
+  letter-spacing: 0.4px;
+  text-align: center;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  line-height: 1.15;
+}
+
+.idcard-photo-box {
+  width: 122px;
+  height: 132px;
+  border-radius: 22px;
+  border: 3px solid #000000;
+  background: linear-gradient(180deg, #dff2fc 0%, #c8e9fa 65%, #9fd347 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.idcard-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.idcard-employee-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  text-align: center;
+  border-bottom: 1.6px solid #000000;
+  padding-bottom: 2px;
+  margin-bottom: 8px;
+  max-width: 96%;
+  word-break: break-word;
+}
+
+.idcard-details-table {
+  width: 86%;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #111111;
+  letter-spacing: 0.6px;
+  line-height: 1.55;
+  margin-bottom: auto;
+}
+
+.idcard-detail-row {
+  display: flex;
+  align-items: baseline;
+}
+
+.idcard-detail-label {
+  width: 88px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.idcard-detail-colon {
+  width: 12px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.idcard-detail-value {
+  flex: 1;
+  text-transform: uppercase;
+  word-break: break-word;
+}
+
+.idcard-front-footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 4px 4px;
+  box-sizing: border-box;
+  margin-top: 6px;
+}
+
+.idcard-pjo-block {
+  width: 52%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.idcard-pjo-title {
+  font-size: 7.4px;
+  font-weight: 600;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+
+.idcard-pjo-sig-area {
+  position: relative;
+  height: 44px;
+  width: 115px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.idcard-pjo-sig-img {
+  max-height: 42px;
+  max-width: 110px;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+}
+
+.idcard-pjo-name {
+  font-size: 8.5px;
+  font-weight: 600;
+  color: #000000;
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+
+.idcard-safety-block {
+  width: 46%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.idcard-safety-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 3px;
+}
+
+.idcard-safety-text {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 7.6px;
+  font-weight: 700;
+  color: #0c7e29;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.idcard-front-bottom-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background: #a4ec1d;
+  z-index: 2;
+}
+
+/* BACK CARD */
+.idcard-back-frame {
+  width: 324px;
+  height: 513.6px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+  flex-shrink: 0;
+  font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.idcard-back-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.idcard-back-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 20px 22px 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.idcard-back-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #000000;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.idcard-rules-list {
+  font-size: 8.6px;
+  line-height: 1.36;
+  color: #111111;
+  text-align: left;
+}
+
+.idcard-rules-list p {
+  margin: 0 0 6px 0;
+}
+
+.idcard-back-attention {
+  margin-top: 2px;
+  font-size: 8.4px;
+  color: #111111;
+  line-height: 1.35;
+}
+
+.idcard-back-attention strong {
+  font-style: italic;
+  display: block;
+}
+
+.idcard-back-attention em {
+  font-style: italic;
+}
+
+.idcard-back-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 6px;
+}
+
+.idcard-back-logo {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 4px;
+}
+
+.idcard-back-company {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #111111;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.idcard-back-office {
+  font-size: 7.5px;
+  color: #1f2937;
+  line-height: 1.35;
+}
+
+/* PRINT STYLES */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  body.printing-cr80 {
+    margin: 0;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-area {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .idcard-sheet {
+    gap: 12mm;
+    page-break-inside: avoid;
+    margin-bottom: 12mm;
+  }
+
+  .idcard-frame,
+  .idcard-back-frame {
+    box-shadow: none !important;
+    /* Scale 324px -> 54mm, 513.6px -> 85.6mm */
+    width: 54mm !important;
+    height: 85.6mm !important;
+    transform-origin: top left;
+  }
+
+  .idcard-frame {
+    padding: 1.7mm !important;
+  }
+
+  .idcard-front-content {
+    zoom: 0.63;
+  }
+
+  .idcard-back-content {
+    zoom: 0.63;
+  }
+}

@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel - Cetak & Edit ID Card | PT Sarana Sukses Sejahtera</title>
+  <link rel="stylesheet" href="/card.css" />
+  <style>
+    :root {
+      --lime: #a4ec1d;
+      --green: #0d9b3a;
+      --dark: #111827;
+      --bg: #f3f4f6;
+      --border: #e5e7eb;
+      --muted: #6b7280;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* LOGIN SCREEN */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+      border-top: 6px solid var(--lime);
+    }
+
+    .login-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .login-header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .login-header p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn:hover { opacity: 0.92; }
+    .btn:active { transform: scale(0.99); }
+
+    .btn-primary { background: var(--dark); color: var(--lime); }
+    .btn-lime { background: var(--lime); color: var(--dark); }
+    .btn-green { background: var(--green); color: #ffffff; }
+    .btn-outline { background: #ffffff; color: var(--dark); border: 1.5px solid #d1d5db; }
+    .btn-danger { background: #dc2626; color: #ffffff; }
+    .btn-sm { padding: 6px 10px; font-size: 12.5px; }
+
+    .login-hint {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+      color: #4b5563;
+    }
+
+    .alert-err {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: var(--dark);
+      color: #ffffff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 4px solid var(--lime);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 18px;
+    }
+
+    /* STATS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-size: 26px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    /* TOOLBAR */
+    .toolbar {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .toolbar-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .toolbar-filters input,
+    .toolbar-filters select {
+      padding: 8px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+
+    .toolbar-filters input { min-width: 220px; flex: 1; max-width: 340px; }
+
+    /* TABLE */
+    .table-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f9fafb;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #4b5563;
+      letter-spacing: 0.4px;
+    }
+
+    .thumb {
+      width: 44px;
+      height: 48px;
+      border-radius: 8px;
+      border: 1.5px solid #111827;
+      object-fit: cover;
+      background: #e5e7eb;
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-approved { background: #dcfce7; color: #166534; }
+
+    .actions-cell {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      z-index: 5;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+    }
+
+    .edit-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .edit-grid { grid-template-columns: 1fr; }
+    }
+
+    .preview-pane {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #f9fafb;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .print-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .print-only-area {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="login-wrap no-print" style="display: none;">
+    <div class="login-box">
+      <div class="login-header">
+        <div id="loginLogo"></div>
+        <div>
+          <h1>Admin ID Card</h1>
+          <p>PT Sarana Sukses Sejahtera</p>
+        </div>
+      </div>
+
+      <div id="loginError" class="alert-err"></div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginUser">Username</label>
+          <input type="text" id="loginUser" value="" placeholder="admin" required />
+        </div>
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" value="" placeholder="••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 11px;">Masuk ke Dashboard</button>
+      </form>
+
+      <div class="login-hint">
+        Default login: <strong>admin</strong> / <strong>admin123</strong><br/>
+        <a href="/" style="color: #0d9b3a; font-weight: 700; display: inline-block; margin-top: 6px;">&larr; Kembali ke Form Publik</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD VIEW -->
+  <div id="dashboardView" class="no-print" style="display: none;">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div id="topLogo"></div>
+        <div>
+          <div style="font-weight: 800; font-size: 15px;">ADMIN PANEL — ID CARD</div>
+          <div style="font-size: 12px; color: #9ca3af;">PT Sarana Sukses Sejahtera</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="/" class="btn btn-outline btn-sm">Lihat Form Publik</a>
+        <button type="button" class="btn btn-outline btn-sm" id="btnSettings">Pengaturan Template</button>
+        <button type="button" class="btn btn-danger btn-sm" id="btnLogout">Logout</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Data ID Card</div>
+          <div class="stat-val" id="statTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Menunggu Verifikasi / Cetak</div>
+          <div class="stat-val" id="statPending" style="color: #b45309;">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Disetujui / Siap Cetak</div>
+          <div class="stat-val" id="statApproved" style="color: #15803d;">0</div>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-filters">
+          <input type="text" id="searchInput" placeholder="Cari Nama, NIK, Jabatan, atau Departemen..." />
+          <select id="filterStatus">
+            <option value="">Semua Status</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+          </select>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline" id="btnBulkPrint" disabled>Cetak Terpilih (0)</button>
+          <button type="button" class="btn btn-lime" id="btnAddNew">+ Tambah ID Card</button>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 36px;"><input type="checkbox" id="selectAll" /></th>
+              <th>Foto</th>
+              <th>Nama Lengkap</th>
+              <th>Jabatan</th>
+              <th>Departemen</th>
+              <th>NIK</th>
+              <th>Status</th>
+              <th style="width: 220px;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="cardsTbody">
+            <tr><td colspan="8" style="text-align: center; padding: 28px; color: #6b7280;">Memuat data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT / TAMBAH ID CARD -->
+  <div id="editModal" class="modal-backdrop no-print">
+    <div class="modal" style="max-width: 860px;">
+      <div class="modal-header">
+        <h2 id="editModalTitle">Edit ID Card</h2>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('editModal')">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <div class="edit-grid">
+          <form id="editForm">
+            <input type="hidden" id="editId" />
+            <div class="field">
+              <label for="editNama">Nama Lengkap</label>
+              <input type="text" id="editNama" required />
+            </div>
+            <div class="field">
+              <label for="editJabatan">Jabatan</label>
+              <input type="text" id="editJabatan" required />
+            </div>
+            <div class="field">
+              <label for="editDepartemen">Departemen</label>
+              <input type="text" id="editDepartemen" required />
+            </div>
+            <div class="field">
+              <label for="editNik">NIK</label>
+              <input type="text" id="editNik" required />
+            </div>
+            <div class="field">
+              <label for="editStatus">Status</label>
+              <select id="editStatus">
+                <option value="pending">Pending</option>
+                <option value="approved">Approved (Siap Cetak)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="editFoto">Ganti Foto Karyawan (opsional)</label>
+              <input type="file" id="editFoto" accept="image/png,image/jpeg,image/webp" />
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 16px;">
+              <button type="submit" class="btn btn-primary" style="flex: 1;">Simpan Perubahan</button>
+              <button type="button" class="btn btn-outline" onclick="closeModal('editModal')">Batal</button>
+            </div>
+          </form>
+
+          <div class="preview-pane">
+            <div style="font-size: 12px; font-weight: 700; color: #4b5563; margin-bottom: 10px;">LIVE PREVIEW DEPAN</div>
+            <div id="editLivePreview" style="transform: scale(0.85); transform-origin: top center; margin-bottom: -70px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PREVIEW & CETAK ID CARD -->
+  <div id="previewModal" class="modal-backdrop no-print">
+    <div class="modal" style="max-width: 780px;">
+      <div class="modal-header">
+        <h2 id="previewModalTitle">Preview & Cetak ID Card</h2>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('previewModal')">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <div class="print-controls">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <label for="printSide" style="font-size: 13px; font-weight: 700;">Sisi Cetak:</label>
+            <select id="printSide" style="padding: 7px 10px; border-radius: 8px; border: 1.5px solid #d1d5db;">
+              <option value="both">Depan & Belakang</option>
+              <option value="front">Depan Saja</option>
+              <option value="back">Belakang Saja</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-green" id="btnPrintNow">🖨️ Cetak ID Card (Print / PDF)</button>
+        </div>
+
+        <div id="previewCardStage" style="display: flex; justify-content: center; overflow-x: auto; padding: 8px 0;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PENGATURAN TEMPLATE -->
+  <div id="settingsModal" class="modal-backdrop no-print">
+    <div class="modal" style="max-width: 560px;">
+      <div class="modal-header">
+        <h2>Pengaturan Template ID Card</h2>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('settingsModal')">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <form id="settingsForm">
+          <div class="field">
+            <label>Nama Perusahaan</label>
+            <input type="text" id="setCompanyName" required />
+          </div>
+          <div class="field">
+            <label>Judul Penanggung Jawab (Kiri Bawah)</label>
+            <input type="text" id="setPjoTitle" required />
+          </div>
+          <div class="field">
+            <label>Nama Penanggung Jawab</label>
+            <input type="text" id="setPjoName" required />
+          </div>
+          <div class="field">
+            <label>Upload Gambar Tanda Tangan & Stempel (opsional)</label>
+            <input type="file" id="setSigFile" accept="image/png,image/jpeg,image/webp" />
+          </div>
+          <div class="field">
+            <label>Alamat Kantor (Baris 1 - Belakang)</label>
+            <input type="text" id="setOffice1" />
+          </div>
+          <div class="field">
+            <label>Alamat Kantor (Baris 2 - Belakang)</label>
+            <input type="text" id="setOffice2" />
+          </div>
+          <div class="field">
+            <label>Kota (Baris 3 - Belakang)</label>
+            <input type="text" id="setOffice3" />
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 16px;">
+            <button type="submit" class="btn btn-primary" style="flex: 1;">Simpan Template</button>
+            <button type="button" class="btn btn-outline" onclick="closeModal('settingsModal')">Batal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEDICATED PRINT CONTAINER -->
+  <div id="printContainer" class="print-only-area"></div>
+
+  <script src="/card-renderer.js"></script>
+  <script>
+    const R = window.IdCardRenderer;
+    document.getElementById('loginLogo').innerHTML = R.getCompanyLogoSvg(44);
+    document.getElementById('topLogo').innerHTML = R.getCompanyLogoSvg(38);
+
+    let allCards = [];
+    let currentSettings = {};
+    let selectedIds = new Set();
+    let activePreviewCard = null;
+    let editTempFotoDataUrl = '';
+
+    async function checkAuth() {
+      const res = await fetch('/api/auth/me');
+      const data = await res.json();
+      if (data.authenticated) {
+        document.getElementById('loginView').style.display = 'none';
+        document.getElementById('dashboardView').style.display = 'block';
+        await Promise.all([loadSettings(), loadCards()]);
+      } else {
+        document.getElementById('dashboardView').style.display = 'none';
+        document.getElementById('loginView').style.display = 'flex';
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('loginError');
+      errEl.style.display = 'none';
+      const username = document.getElementById('loginUser').value.trim();
+      const password = document.getElementById('loginPass').value;
+
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        errEl.textContent = data.error || 'Login gagal.';
+        errEl.style.display = 'block';
+        return;
+      }
+      checkAuth();
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', async () => {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      checkAuth();
+    });
+
+    async function loadSettings() {
+      const res = await fetch('/api/settings');
+      const data = await res.json();
+      currentSettings = data.settings || {};
+    }
+
+    async function loadCards() {
+      const search = document.getElementById('searchInput').value.trim();
+      const status = document.getElementById('filterStatus').value;
+      const params = new URLSearchParams();
+      if (search) params.set('search', search);
+      if (status) params.set('status', status);
+
+      const res = await fetch('/api/cards?' + params.toString());
+      if (res.status === 401) return checkAuth();
+      const data = await res.json();
+      allCards = data.cards || [];
+      renderTable();
+      updateStats();
+    }
+
+    function updateStats() {
+      document.getElementById('statTotal').textContent = allCards.length;
+      document.getElementById('statPending').textContent = allCards.filter((c) => c.status === 'pending').length;
+      document.getElementById('statApproved').textContent = allCards.filter((c) => c.status === 'approved').length;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('cardsTbody');
+      if (!allCards.length) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 28px; color: #6b7280;">Belum ada data ID Card.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = allCards.map((c) => {
+        const checked = selectedIds.has(c.id) ? 'checked' : '';
+        const thumb = c.foto
+          ? `<img class="thumb" src="${c.foto}" alt="${c.nama}" />`
+          : `<div class="thumb" style="display:flex;align-items:center;justify-content:center;font-size:10px;color:#6b7280;">No Foto</div>`;
+        const badge = c.status === 'approved'
+          ? '<span class="badge badge-approved">Approved</span>'
+          : '<span class="badge badge-pending">Pending</span>';
+
+        return `
+          <tr>
+            <td><input type="checkbox" class="row-check" data-id="${c.id}" ${checked} /></td>
+            <td>${thumb}</td>
+            <td><strong>${c.nama}</strong></td>
+            <td>${c.jabatan}</td>
+            <td>${c.departemen}</td>
+            <td><code>${c.nik}</code></td>
+            <td>${badge}</td>
+            <td>
+              <div class="actions-cell">
+                <button class="btn btn-green btn-sm" onclick="openPreview('${c.id}')">Cetak</button>
+                <button class="btn btn-outline btn-sm" onclick="openEdit('${c.id}')">Edit</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteCard('${c.id}')">Hapus</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.row-check').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) selectedIds.add(cb.dataset.id);
+          else selectedIds.delete(cb.dataset.id);
+          updateBulkBtn();
+        });
+      });
+      updateBulkBtn();
+    }
+
+    function updateBulkBtn() {
+      const btn = document.getElementById('btnBulkPrint');
+      btn.textContent = `Cetak Terpilih (${selectedIds.size})`;
+      btn.disabled = selectedIds.size === 0;
+    }
+
+    document.getElementById('selectAll').addEventListener('change', (e) => {
+      if (e.target.checked) allCards.forEach((c) => selectedIds.add(c.id));
+      else selectedIds.clear();
+      renderTable();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', loadCards);
+    document.getElementById('filterStatus').addEventListener('change', loadCards);
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    // ADD / EDIT
+    document.getElementById('btnAddNew').addEventListener('click', () => {
+      document.getElementById('editModalTitle').textContent = 'Tambah ID Card Baru';
+      document.getElementById('editId').value = '';
+      document.getElementById('editForm').reset();
+      document.getElementById('editStatus').value = 'approved';
+      editTempFotoDataUrl = '';
+      updateEditPreview();
+      openModal('editModal');
+    });
+
+    window.openEdit = function(id) {
+      const card = allCards.find((c) => c.id === id);
+      if (!card) return;
+      document.getElementById('editModalTitle').textContent = 'Edit ID Card';
+      document.getElementById('editId').value = card.id;
+      document.getElementById('editNama').value = card.nama;
+      document.getElementById('editJabatan').value = card.jabatan;
+      document.getElementById('editDepartemen').value = card.departemen;
+      document.getElementById('editNik').value = card.nik;
+      document.getElementById('editStatus').value = card.status || 'approved';
+      document.getElementById('editFoto').value = '';
+      editTempFotoDataUrl = card.foto || '';
+      updateEditPreview();
+      openModal('editModal');
+    };
+
+    function updateEditPreview() {
+      const previewCard = {
+        nama: document.getElementById('editNama').value || 'NAMA KARYAWAN',
+        jabatan: document.getElementById('editJabatan').value || 'JABATAN',
+        departemen: document.getElementById('editDepartemen').value || 'DEPARTEMEN',
+        nik: document.getElementById('editNik').value || '0000000000',
+        foto: editTempFotoDataUrl
+      };
+      document.getElementById('editLivePreview').innerHTML = R.renderFront(previewCard, currentSettings);
+    }
+
+    ['editNama', 'editJabatan', 'editDepartemen', 'editNik'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateEditPreview);
+    });
+
+    document.getElementById('editFoto').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        editTempFotoDataUrl = ev.target.result;
+        updateEditPreview();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('editForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editId').value;
+      const fd = new FormData();
+      fd.append('nama', document.getElementById('editNama').value);
+      fd.append('jabatan', document.getElementById('editJabatan').value);
+      fd.append('departemen', document.getElementById('editDepartemen').value);
+      fd.append('nik', document.getElementById('editNik').value);
+      fd.append('status', document.getElementById('editStatus').value);
+      const file = document.getElementById('editFoto').files[0];
+      if (file) fd.append('foto', file);
+
+      const url = id ? `/api/cards/${id}` : '/api/cards';
+      const method = id ? 'PUT' : 'POST';
+
+      const res = await fetch(url, { method, body: fd });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || 'Gagal menyimpan data.');
+        return;
+      }
+
+      // If newly created by admin as approved, update status if needed
+      if (!id && data.card && document.getElementById('editStatus').value === 'approved') {
+        await fetch(`/api/cards/${data.card.id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: 'approved' })
+        });
+      }
+
+      closeModal('editModal');
+      loadCards();
+    });
+
+    window.deleteCard = async function(id) {
+      if (!confirm('Yakin ingin menghapus data ID Card ini?')) return;
+      const res = await fetch(`/api/cards/${id}`, { method: 'DELETE' });
+      if (res.ok) {
+        selectedIds.delete(id);
+        loadCards();
+      }
+    };
+
+    // PREVIEW & PRINT
+    function renderCardPairHtml(card, side = 'both') {
+      let html = '<div class="idcard-sheet">';
+      if (side === 'both' || side === 'front') html += R.renderFront(card, currentSettings);
+      if (side === 'both' || side === 'back') html += R.renderBack(currentSettings);
+      html += '</div>';
+      return html;
+    }
+
+    window.openPreview = function(id) {
+      activePreviewCard = allCards.find((c) => c.id === id);
+      if (!activePreviewCard) return;
+      document.getElementById('previewModalTitle').textContent = `Preview & Cetak — ${activePreviewCard.nama}`;
+      renderPreviewStage();
+      openModal('previewModal');
+    };
+
+    function renderPreviewStage() {
+      if (!activePreviewCard) return;
+      const side = document.getElementById('printSide').value;
+      document.getElementById('previewCardStage').innerHTML = renderCardPairHtml(activePreviewCard, side);
+    }
+
+    document.getElementById('printSide').addEventListener('change', renderPreviewStage);
+
+    document.getElementById('btnPrintNow').addEventListener('click', () => {
+      if (!activePreviewCard) return;
+      const side = document.getElementById('printSide').value;
+      document.getElementById('printContainer').innerHTML = renderCardPairHtml(activePreviewCard, side);
+      window.print();
+    });
+
+    document.getElementById('btnBulkPrint').addEventListener('click', () => {
+      const selected = allCards.filter((c) => selectedIds.has(c.id));
+      if (!selected.length) return;
+      document.getElementById('printContainer').innerHTML = selected
+        .map((c) => renderCardPairHtml(c, 'both'))
+        .join('');
+      window.print();
+    });
+
+    // SETTINGS
+    document.getElementById('btnSettings').addEventListener('click', () => {
+      document.getElementById('setCompanyName').value = currentSettings.companyName || '';
+      document.getElementById('setPjoTitle').value = currentSettings.pjoTitle || '';
+      document.getElementById('setPjoName').value = currentSettings.pjoName || '';
+      document.getElementById('setOffice1').value = currentSettings.officeLine1 || '';
+      document.getElementById('setOffice2').value = currentSettings.officeLine2 || '';
+      document.getElementById('setOffice3').value = currentSettings.officeLine3 || '';
+      document.getElementById('setSigFile').value = '';
+      openModal('settingsModal');
+    });
+
+    document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData();
+      fd.append('companyName', document.getElementById('setCompanyName').value);
+      fd.append('pjoTitle', document.getElementById('setPjoTitle').value);
+      fd.append('pjoName', document.getElementById('setPjoName').value);
+      fd.append('officeLine1', document.getElementById('setOffice1').value);
+      fd.append('officeLine2', document.getElementById('setOffice2').value);
+      fd.append('officeLine3', document.getElementById('setOffice3').value);
+      const sigFile = document.getElementById('setSigFile').files[0];
+      if (sigFile) fd.append('signatureImage', sigFile);
+
+      const res = await fetch('/api/settings', { method: 'PUT', body: fd });
+      if (res.ok) {
+        const data = await res.json();
+        currentSettings = data.settings;
+        closeModal('settingsModal');
+        alert('Pengaturan template berhasil disimpan!');
+      }
+    });
+
+    checkAuth();
+  </script>
+</body>
+</html>
