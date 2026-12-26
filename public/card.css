@@ -540,7 +540,7 @@
   @media print {
     .idcard-front {
       overflow: hidden !important;
-      background-color: #eeeaea !important;
+      background-color: #ffffff !important;
     }
 
     .idcard-front-top-bg {
