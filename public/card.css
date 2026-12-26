@@ -11,7 +11,7 @@
   --idc-safety-green: #0c7e29;
   --idc-photo-bg: linear-gradient(180deg, #dff2fc 0%, #c8e9fa 65%, #9fd347 100%);
 
-  /* Base CR80 (54mm x 85.6mm) scaled cleanly at 6x */
+  /* Base CR80 scaled at 6x */
   --idc-base-w: 324px;
   --idc-base-h: 513.6px;
   --idc-scale: 1;
@@ -30,29 +30,25 @@
 }
 
 .idcard-sheet {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
+  display: inline-flex;
   gap: 18px;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: flex-start;
   background-color: transparent;
-  width: 100%;
   max-width: 100%;
   box-sizing: border-box;
 }
 
-/* Slot responsif: ukuran layout mengikuti --idc-scale agar sejajar dengan preview */
+/* Slot responsif: ukuran layout mengikuti --idc-scale agar tidak ada garis putih/potongan */
 .idcard-print-slot {
   display: inline-block;
   flex-shrink: 0;
   width: calc(var(--idc-base-w) * var(--idc-scale));
   height: calc(var(--idc-base-h) * var(--idc-scale));
-  aspect-ratio: 54 / 85.6;
   position: relative;
   overflow: hidden;
   background-color: var(--idc-black) !important;
-  box-sizing: border-box;
 }
 
 .idcard-print-slot--back {
@@ -82,9 +78,7 @@
 .idcard-front {
   width: 100%;
   height: 100%;
-  margin: 0;
   background-color: var(--idc-white) !important;
-  box-sizing: border-box;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -92,23 +86,15 @@
   align-items: center;
 }
 
+/* Paksa background melengkung menempel penuh tanpa celah putih */
 .idcard-front-top-bg {
   position: absolute;
-  top: -2px;
-  left: -2px;
-  width: calc(100% + 4px);
-  height: 294px;
-  max-width: none;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 292px;
   object-fit: cover;
   z-index: 0;
   pointer-events: none;
-}
-
-.idcard-front-top-bg svg,
-.idcard-front-top-bg img {
-  width: 100%;
-  height: 100%;
-  display: block;
 }
 
 .idcard-front-content {
@@ -434,31 +420,25 @@
 }
 
 /* =========================================================
-   SCREEN RESPONSIVE PREVIEW (Sejajar seperti di Modal Preview)
+   SCREEN RESPONSIVE PREVIEW
    ========================================================= */
-@media screen and (max-width: 820px) {
+@media screen and (max-width: 740px) {
   .idcard-sheet {
-    gap: 12px;
-    --idc-scale: 0.85;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    --idc-scale: 0.8487;
   }
 }
 
-@media screen and (max-width: 640px) {
+@media screen and (max-width: 360px) {
   .idcard-sheet {
-    gap: 10px;
-    --idc-scale: 0.46;
-  }
-}
-
-@media screen and (max-width: 420px) {
-  .idcard-sheet {
-    gap: 8px;
-    --idc-scale: 0.42;
+    --idc-scale: 0.72;
   }
 }
 
 /* =========================================================
-   PRINT STYLES - Locked CR80 (54mm x 85.6mm) in A4 Landscape
+   PRINT STYLES - CR80 (54mm x 85.6mm) Tanpa Garis Putih
    ========================================================= */
 @media print {
   @page {
@@ -495,7 +475,7 @@
   .print-grid-a4 {
     display: flex !important;
     flex-wrap: wrap !important;
-    gap: 6mm 10mm !important;
+    gap: 6mm 12mm !important;
     justify-content: center !important;
     align-content: flex-start !important;
   }
@@ -505,17 +485,15 @@
     flex-direction: row !important;
     flex-wrap: nowrap !important;
     gap: 5mm !important;
-    width: auto !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
+    /* 54mm / 324px ≈ 0.1667mm/px -> skala cetak pas CR80 */
     --idc-scale: 0.6766;
   }
 
-  /* Ukuran slot tepat CR80 (54mm x 85.6mm) agar proporsi identik dengan preview */
   .idcard-print-slot {
     width: 54mm !important;
     height: 85.6mm !important;
-    aspect-ratio: auto !important;
     overflow: hidden !important;
     box-shadow: none !important;
   }
@@ -526,27 +504,11 @@
 
   .idcard-frame,
   .idcard-back-frame {
-    width: 324px !important;
-    height: 513.6px !important;
-    transform: scale(0.6766) !important;
-    transform-origin: top left !important;
     box-shadow: none !important;
     margin: 0 !important;
   }
 
-  .idcard-frame {
-    padding: 10px !important;
-    background-color: var(--idc-black) !important;
-  }
-
-  .idcard-front {
-    width: 100% !important;
-    height: 100% !important;
-    margin: 0 !important;
-    box-shadow: inset 0 0 0 1px var(--idc-black) !important;
-  }
-
   .idcard-back-frame {
-    border: 1px solid var(--idc-border-gray) !important;
+    border: none !important;
   }
 }
