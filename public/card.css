@@ -192,6 +192,36 @@
   z-index: 2;
 }
 
+.idcard-sig-composite {
+  position: relative;
+  width: 136px;
+  height: 54px;
+}
+
+.idcard-stamp-img {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+  z-index: 1;
+}
+
+.idcard-ttd-img {
+  position: absolute;
+  left: 12px;
+  top: -2px;
+  height: 62px;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  clip-path: inset(0 0 18% 0);
+  z-index: 2;
+}
+
 .idcard-pjo-name {
   font-size: 8.2px;
   font-weight: 500;

@@ -55,26 +55,13 @@ function getSafetyLogoSvg(size = 40) {
   `;
 }
 
-// Default Stamp + Signature SVG matching the reference image (Dedhi Haryono + PT. Sarana Sukses Sejahtera Jakarta stamp)
+// Exact Stamp + Signature images layered cleanly
 function getDefaultSignatureSvg() {
   return `
-    <svg viewBox="0 0 170 76" width="130" height="54" xmlns="http://www.w3.org/2000/svg">
-      <!-- Company Stamp (red gear logo + green text) -->
-      <g transform="translate(62, 2)">
-        <g transform="translate(18, 0) scale(0.36)">
-          ${getCompanyLogoSvg(100)}
-        </g>
-        <text x="36" y="47" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.2" font-weight="700" fill="#15803d" letter-spacing="0.2">PT. SARANA SUKSES SEJAHTERA</text>
-        <text x="36" y="56" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.8" font-weight="700" fill="#15803d" letter-spacing="0.4">JAKARTA</text>
-      </g>
-      <!-- Realistic Signature stroke overlapping left/center of stamp -->
-      <path d="M52 10 C49 22, 46 38, 49 54 C52 67, 36 72, 28 64 C20 55, 29 36, 52 33 C66 31, 74 39, 64 49 C55 58, 43 58, 46 49 C49 41, 61 44, 67 48 C72 51, 75 41, 79 44 C82 47, 85 41, 89 45 C93 49, 101 38, 109 35"
-        fill="none" stroke="#222222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M31 53 C34 49, 38 51, 35 55 C33 58, 39 59, 43 56"
-        fill="none" stroke="#222222" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M40 68 C58 58, 86 48, 114 45"
-        fill="none" stroke="#222222" stroke-width="1.3" stroke-linecap="round"/>
-    </svg>
+    <div class="idcard-sig-composite">
+      <img class="idcard-stamp-img" src="/assets/stempel-sss.png" alt="Stempel PT Sarana Sukses Sejahtera" />
+      <img class="idcard-ttd-img" src="/assets/ttd-dedhi.png" alt="Tanda Tangan Dedhi Haryono" />
+    </div>
   `;
 }
 
