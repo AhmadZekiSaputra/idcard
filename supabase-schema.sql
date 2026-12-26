@@ -28,7 +28,14 @@ create table if not exists public.settings (
   updated_at timestamptz not null default now()
 );
 
--- 3. Seed data awal (contoh ID Card & template default)
+-- 3. Berikan hak akses penuh ke service_role & matikan RLS (karena akses hanya lewat server backend)
+grant usage on schema public to postgres, anon, authenticated, service_role;
+grant all privileges on table public.idcards to postgres, service_role;
+grant all privileges on table public.settings to postgres, service_role;
+alter table public.idcards disable row level security;
+alter table public.settings disable row level security;
+
+-- 4. Seed data awal (contoh ID Card & template default)
 insert into public.settings (id)
 values (1)
 on conflict (id) do nothing;
