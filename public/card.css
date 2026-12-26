@@ -430,7 +430,7 @@
   .print-grid-a4 {
     display: flex !important;
     flex-wrap: wrap !important;
-    gap: 8mm 14mm !important;
+    gap: 6mm 12mm !important;
     justify-content: center !important;
     align-content: flex-start !important;
   }
@@ -438,14 +438,14 @@
   .idcard-sheet {
     display: inline-flex !important;
     flex-wrap: nowrap !important;
-    gap: 6mm !important;
+    gap: 5mm !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
 
   .idcard-print-slot {
-    width: 54mm !important;
-    height: 85.6mm !important;
+    width: 58mm !important;
+    height: 92mm !important;
     overflow: hidden !important;
     position: relative !important;
   }
@@ -455,7 +455,7 @@
     box-shadow: none !important;
     width: 324px !important;
     height: 513.6px !important;
-    transform: scale(0.62992) !important;
+    transform: scale(0.6766) !important;
     transform-origin: top left !important;
     margin: 0 !important;
   }
