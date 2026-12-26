@@ -171,7 +171,9 @@ function mapRowToSettings(row) {
     officeLine1: row.office_line1 ?? DEFAULT_SETTINGS.officeLine1,
     officeLine2: row.office_line2 ?? DEFAULT_SETTINGS.officeLine2,
     officeLine3: row.office_line3 ?? DEFAULT_SETTINGS.officeLine3,
-    signatureImage: row.signature_image ?? ''
+    signatureImage: row.signature_image ?? '',
+    adminUsername: row.admin_username || '',
+    adminPasswordHash: row.admin_password_hash || ''
   };
 }
 
@@ -310,21 +312,25 @@ async function dbGetSettings() {
 
 async function dbUpdateSettings(updated) {
   if (useSupabase) {
+    const payload = {
+      id: 1,
+      company_name: updated.companyName,
+      pjo_title: updated.pjoTitle,
+      pjo_name: updated.pjoName,
+      safety_text_line1: updated.safetyTextLine1,
+      safety_text_line2: updated.safetyTextLine2,
+      office_line1: updated.officeLine1,
+      office_line2: updated.officeLine2,
+      office_line3: updated.officeLine3,
+      signature_image: updated.signatureImage,
+      updated_at: new Date().toISOString()
+    };
+    if (updated.adminUsername !== undefined) payload.admin_username = updated.adminUsername || null;
+    if (updated.adminPasswordHash !== undefined) payload.admin_password_hash = updated.adminPasswordHash || null;
+
     const { data, error } = await supabase
       .from('settings')
-      .upsert({
-        id: 1,
-        company_name: updated.companyName,
-        pjo_title: updated.pjoTitle,
-        pjo_name: updated.pjoName,
-        safety_text_line1: updated.safetyTextLine1,
-        safety_text_line2: updated.safetyTextLine2,
-        office_line1: updated.officeLine1,
-        office_line2: updated.officeLine2,
-        office_line3: updated.officeLine3,
-        signature_image: updated.signatureImage,
-        updated_at: new Date().toISOString()
-      })
+      .upsert(payload)
       .select()
       .single();
     if (error) throw new Error(error.message);
@@ -364,10 +370,44 @@ function verifyToken(token) {
   }
 }
 
-function requireAdmin(req, res, next) {
+function hashPassword(password) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
+  return `scrypt:${salt}:${derived}`;
+}
+
+function verifyPassword(password, storedHash, fallbackPlain) {
+  if (storedHash && storedHash.startsWith('scrypt:')) {
+    const [, salt, hex] = storedHash.split(':');
+    const derived = crypto.scryptSync(password, salt, 64);
+    const expected = Buffer.from(hex, 'hex');
+    if (derived.length !== expected.length) return false;
+    return crypto.timingSafeEqual(derived, expected);
+  }
+  return password === fallbackPlain;
+}
+
+async function getEffectiveCredentials() {
+  try {
+    const settings = await dbGetSettings();
+    return {
+      username: settings.adminUsername || ADMIN_USER,
+      passwordHash: settings.adminPasswordHash || '',
+      settings
+    };
+  } catch {
+    return { username: ADMIN_USER, passwordHash: '', settings: null };
+  }
+}
+
+async function requireAdmin(req, res, next) {
   const session = verifyToken(req.cookies?.admin_session);
-  if (!session || session.u !== ADMIN_USER) {
+  if (!session) {
     return res.status(401).json({ error: 'Akses ditolak. Silakan login sebagai Admin.' });
+  }
+  const creds = await getEffectiveCredentials();
+  if (session.u !== creds.username) {
+    return res.status(401).json({ error: 'Sesi tidak valid. Silakan login ulang.' });
   }
   req.admin = session;
   next();
@@ -375,18 +415,23 @@ function requireAdmin(req, res, next) {
 
 // ---------------- AUTH ROUTES ----------------
 
-app.post('/api/auth/login', (req, res) => {
-  const { username, password } = req.body || {};
-  if (username === ADMIN_USER && password === ADMIN_PASS) {
-    const token = signToken(username);
-    res.cookie('admin_session', token, {
-      httpOnly: true,
-      sameSite: 'lax',
-      maxAge: 24 * 60 * 60 * 1000
-    });
-    return res.json({ ok: true, username });
+app.post('/api/auth/login', async (req, res) => {
+  try {
+    const { username, password } = req.body || {};
+    const creds = await getEffectiveCredentials();
+    if (username === creds.username && verifyPassword(password || '', creds.passwordHash, ADMIN_PASS)) {
+      const token = signToken(username);
+      res.cookie('admin_session', token, {
+        httpOnly: true,
+        sameSite: 'lax',
+        maxAge: 24 * 60 * 60 * 1000
+      });
+      return res.json({ ok: true, username });
+    }
+    return res.status(401).json({ error: 'Username atau password salah.' });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
   }
-  return res.status(401).json({ error: 'Username atau password salah.' });
 });
 
 app.post('/api/auth/logout', (req, res) => {
@@ -394,10 +439,53 @@ app.post('/api/auth/logout', (req, res) => {
   res.json({ ok: true });
 });
 
-app.get('/api/auth/me', (req, res) => {
+app.get('/api/auth/me', async (req, res) => {
   const session = verifyToken(req.cookies?.admin_session);
   if (!session) return res.json({ authenticated: false });
+  const creds = await getEffectiveCredentials();
+  if (session.u !== creds.username) return res.json({ authenticated: false });
   res.json({ authenticated: true, username: session.u });
+});
+
+app.put('/api/auth/credentials', requireAdmin, async (req, res) => {
+  try {
+    const currentPassword = req.body.currentPassword || '';
+    const newUsername = (req.body.newUsername || '').trim();
+    const newPassword = req.body.newPassword || '';
+
+    if (!currentPassword || !newUsername || !newPassword) {
+      return res.status(400).json({ error: 'Semua field wajib diisi.' });
+    }
+    if (newUsername.length < 3) {
+      return res.status(400).json({ error: 'Username baru minimal 3 karakter.' });
+    }
+    if (newPassword.length < 6) {
+      return res.status(400).json({ error: 'Password baru minimal 6 karakter.' });
+    }
+
+    const creds = await getEffectiveCredentials();
+    if (!verifyPassword(currentPassword, creds.passwordHash, ADMIN_PASS)) {
+      return res.status(401).json({ error: 'Password saat ini salah.' });
+    }
+
+    const currentSettings = creds.settings || (await dbGetSettings());
+    await dbUpdateSettings({
+      ...currentSettings,
+      adminUsername: newUsername,
+      adminPasswordHash: hashPassword(newPassword)
+    });
+
+    const token = signToken(newUsername);
+    res.cookie('admin_session', token, {
+      httpOnly: true,
+      sameSite: 'lax',
+      maxAge: 24 * 60 * 60 * 1000
+    });
+
+    res.json({ ok: true, username: newUsername, message: 'Username dan password berhasil diperbarui.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // ---------------- CARD CREATION (ADMIN ONLY) ----------------
@@ -520,7 +608,8 @@ app.delete('/api/cards/:id', requireAdmin, async (req, res) => {
 app.get('/api/settings', async (req, res) => {
   try {
     const settings = await dbGetSettings();
-    res.json({ settings });
+    const { adminUsername, adminPasswordHash, ...publicSettings } = settings;
+    res.json({ settings: publicSettings });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -540,6 +629,7 @@ app.put('/api/settings', requireAdmin, upload.single('signatureImage'), async (r
     }
 
     const updated = await dbUpdateSettings({
+      ...current,
       companyName: req.body.companyName ?? current.companyName,
       pjoTitle: req.body.pjoTitle ?? current.pjoTitle,
       pjoName: req.body.pjoName ?? current.pjoName,
@@ -551,7 +641,8 @@ app.put('/api/settings', requireAdmin, upload.single('signatureImage'), async (r
       signatureImage
     });
 
-    res.json({ ok: true, settings: updated });
+    const { adminUsername, adminPasswordHash, ...publicSettings } = updated;
+    res.json({ ok: true, settings: publicSettings });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

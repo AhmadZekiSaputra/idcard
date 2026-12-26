@@ -25,6 +25,8 @@ create table if not exists public.settings (
   office_line2 text not null default 'Utara II Blok I-8D Jakarta 14460',
   office_line3 text not null default 'Jakarta',
   signature_image text default '',
+  admin_username text,
+  admin_password_hash text,
   updated_at timestamptz not null default now()
 );
 
