@@ -56,11 +56,14 @@ function getSafetyLogoSvg(size = 40) {
 }
 
 // Exact Stamp + Signature images layered cleanly
-function getDefaultSignatureSvg() {
+function renderSignatureAndStamp(settings = {}) {
+  const stampSrc = settings.stampImage || '/assets/stempel-sss.png';
+  const sigSrc = settings.signatureImage || '/assets/ttd-dedhi.png';
+  const sigClass = settings.signatureImage ? 'idcard-ttd-img' : 'idcard-ttd-img idcard-ttd-default';
   return `
     <div class="idcard-sig-composite">
-      <img class="idcard-stamp-img" src="/assets/stempel-sss.png" alt="Stempel PT Sarana Sukses Sejahtera" />
-      <img class="idcard-ttd-img" src="/assets/ttd-dedhi.png" alt="Tanda Tangan Dedhi Haryono" />
+      <img class="idcard-stamp-img" src="${escapeHtml(stampSrc)}" alt="Stempel Perusahaan" />
+      <img class="${sigClass}" src="${escapeHtml(sigSrc)}" alt="Tanda Tangan" />
     </div>
   `;
 }
@@ -94,9 +97,7 @@ function renderIdCardFront(card, settings = {}) {
     ? `<img src="${escapeHtml(card.foto)}" alt="${escapeHtml(card.nama)}" />`
     : getPlaceholderPhotoSvg();
 
-  const sigHtml = settings.signatureImage
-    ? `<img class="idcard-pjo-sig-img" src="${escapeHtml(settings.signatureImage)}" alt="Tanda Tangan" />`
-    : getDefaultSignatureSvg();
+  const sigHtml = renderSignatureAndStamp(settings);
 
   return `
     <div class="idcard-frame">

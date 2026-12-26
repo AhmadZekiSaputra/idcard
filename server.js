@@ -50,7 +50,8 @@ const DEFAULT_SETTINGS = {
   officeLine1: 'Office : Ruko Galeri Niaga mediterania 1 Jl. Pantai Indah Kapuk',
   officeLine2: 'Utara II Blok I-8D Jakarta 14460',
   officeLine3: 'Jakarta',
-  signatureImage: ''
+  signatureImage: '',
+  stampImage: ''
 };
 
 const DEFAULT_CARDS = [
@@ -172,6 +173,7 @@ function mapRowToSettings(row) {
     officeLine2: row.office_line2 ?? DEFAULT_SETTINGS.officeLine2,
     officeLine3: row.office_line3 ?? DEFAULT_SETTINGS.officeLine3,
     signatureImage: row.signature_image ?? '',
+    stampImage: row.stamp_image ?? '',
     adminUsername: row.admin_username || '',
     adminPasswordHash: row.admin_password_hash || ''
   };
@@ -323,6 +325,7 @@ async function dbUpdateSettings(updated) {
       office_line2: updated.officeLine2,
       office_line3: updated.officeLine3,
       signature_image: updated.signatureImage,
+      stamp_image: updated.stampImage || '',
       updated_at: new Date().toISOString()
     };
     if (updated.adminUsername !== undefined) payload.admin_username = updated.adminUsername || null;
@@ -615,38 +618,59 @@ app.get('/api/settings', async (req, res) => {
   }
 });
 
-app.put('/api/settings', requireAdmin, upload.single('signatureImage'), async (req, res) => {
-  try {
-    const current = await dbGetSettings();
-    let signatureImage = current.signatureImage;
+app.put(
+  '/api/settings',
+  requireAdmin,
+  upload.fields([
+    { name: 'signatureImage', maxCount: 1 },
+    { name: 'stampImage', maxCount: 1 }
+  ]),
+  async (req, res) => {
+    try {
+      const current = await dbGetSettings();
+      let signatureImage = current.signatureImage;
+      let stampImage = current.stampImage || '';
 
-    if (req.file) {
-      await deleteUploadedFile(current.signatureImage);
-      signatureImage = await saveUploadedFile(req.file);
-    } else if (req.body.removeSignature === 'true') {
-      await deleteUploadedFile(current.signatureImage);
-      signatureImage = '';
+      const sigFile = req.files?.signatureImage?.[0];
+      const stampFile = req.files?.stampImage?.[0];
+
+      if (sigFile) {
+        await deleteUploadedFile(current.signatureImage);
+        signatureImage = await saveUploadedFile(sigFile);
+      } else if (req.body.removeSignature === 'true') {
+        await deleteUploadedFile(current.signatureImage);
+        signatureImage = '';
+      }
+
+      if (stampFile) {
+        await deleteUploadedFile(current.stampImage);
+        stampImage = await saveUploadedFile(stampFile);
+      } else if (req.body.removeStamp === 'true') {
+        await deleteUploadedFile(current.stampImage);
+        stampImage = '';
+      }
+
+      const updated = await dbUpdateSettings({
+        ...current,
+        companyName: req.body.companyName ?? current.companyName,
+        pjoTitle: req.body.pjoTitle ?? current.pjoTitle,
+        pjoName: req.body.pjoName ?? current.pjoName,
+        safetyTextLine1: req.body.safetyTextLine1 ?? current.safetyTextLine1,
+        safetyTextLine2: req.body.safetyTextLine2 ?? current.safetyTextLine2,
+        officeLine1: req.body.officeLine1 ?? current.officeLine1,
+        officeLine2: req.body.officeLine2 ?? current.officeLine2,
+        officeLine3: req.body.officeLine3 ?? current.officeLine3,
+        signatureImage,
+        stampImage
+      });
+
+      const { adminUsername, adminPasswordHash, ...publicSettings } = updated;
+      res.json({ ok: true, settings: publicSettings });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
     }
-
-    const updated = await dbUpdateSettings({
-      ...current,
-      companyName: req.body.companyName ?? current.companyName,
-      pjoTitle: req.body.pjoTitle ?? current.pjoTitle,
-      pjoName: req.body.pjoName ?? current.pjoName,
-      safetyTextLine1: req.body.safetyTextLine1 ?? current.safetyTextLine1,
-      safetyTextLine2: req.body.safetyTextLine2 ?? current.safetyTextLine2,
-      officeLine1: req.body.officeLine1 ?? current.officeLine1,
-      officeLine2: req.body.officeLine2 ?? current.officeLine2,
-      officeLine3: req.body.officeLine3 ?? current.officeLine3,
-      signatureImage
-    });
-
-    const { adminUsername, adminPasswordHash, ...publicSettings } = updated;
-    res.json({ ok: true, settings: publicSettings });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
   }
-});
+);
 
 // Page routes
 app.get('/admin', (req, res) => {

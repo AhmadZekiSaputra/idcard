@@ -586,8 +586,12 @@
             <input type="text" id="setPjoName" required />
           </div>
           <div class="field">
-            <label>Upload Gambar Tanda Tangan & Stempel (opsional)</label>
+            <label>Upload Gambar Tanda Tangan / TTD (opsional)</label>
             <input type="file" id="setSigFile" accept="image/png,image/jpeg,image/webp" />
+          </div>
+          <div class="field">
+            <label>Upload Gambar Stempel Perusahaan (opsional)</label>
+            <input type="file" id="setStampFile" accept="image/png,image/jpeg,image/webp" />
           </div>
           <div class="field">
             <label>Alamat Kantor (Baris 1 - Belakang)</label>
@@ -924,6 +928,7 @@
       document.getElementById('setOffice2').value = currentSettings.officeLine2 || '';
       document.getElementById('setOffice3').value = currentSettings.officeLine3 || '';
       document.getElementById('setSigFile').value = '';
+      document.getElementById('setStampFile').value = '';
       openModal('settingsModal');
     });
 
@@ -938,6 +943,8 @@
       fd.append('officeLine3', document.getElementById('setOffice3').value);
       const sigFile = document.getElementById('setSigFile').files[0];
       if (sigFile) fd.append('signatureImage', sigFile);
+      const stampFile = document.getElementById('setStampFile').files[0];
+      if (stampFile) fd.append('stampImage', stampFile);
 
       const res = await fetch('/api/settings', { method: 'PUT', body: fd });
       if (res.ok) {

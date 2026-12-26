@@ -216,12 +216,16 @@
   left: 50%;
   transform: translateX(-58%);
   top: -2px;
-  height: 60px;
+  height: 54px;
   width: auto;
   object-fit: contain;
   mix-blend-mode: multiply;
-  clip-path: inset(0 0 18% 0);
   z-index: 2;
+}
+
+.idcard-ttd-default {
+  height: 60px;
+  clip-path: inset(0 0 18% 0);
 }
 
 .idcard-pjo-name {
