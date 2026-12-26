@@ -400,9 +400,9 @@ app.get('/api/auth/me', (req, res) => {
   res.json({ authenticated: true, username: session.u });
 });
 
-// ---------------- PUBLIC FORM ROUTE ----------------
+// ---------------- CARD CREATION (ADMIN ONLY) ----------------
 
-app.post('/api/cards', upload.single('foto'), async (req, res) => {
+app.post('/api/cards', requireAdmin, upload.single('foto'), async (req, res) => {
   try {
     const nama = (req.body.nama || '').trim().toUpperCase();
     const jabatan = (req.body.jabatan || '').trim().toUpperCase();

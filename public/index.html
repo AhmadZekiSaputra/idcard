@@ -3,430 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Formulir Pengajuan ID Card - PT Sarana Sukses Sejahtera</title>
+  <title>PT Sarana Sukses Sejahtera</title>
   <style>
-    :root {
-      --lime: #a4ec1d;
-      --lime-dark: #76b900;
-      --green: #0d9b3a;
-      --bg: #f4f7f2;
-      --card-bg: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-    }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: linear-gradient(135deg, #f0f9e8 0%, #f8fafc 60%, #ecfdf5 100%);
-      color: var(--text);
+      background: #f3f4f6;
+      color: #111827;
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      background: #111827;
-      color: #ffffff;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 4px solid var(--lime);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-title {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: #9ca3af;
-    }
-
-    .admin-link {
-      color: #111827;
-      background: var(--lime);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 8px;
-      transition: transform 0.15s, background 0.15s;
-    }
-
-    .admin-link:hover {
-      background: #b7f542;
-      transform: translateY(-1px);
-    }
-
-    main {
-      flex: 1;
-      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 32px 16px;
+      padding: 20px;
     }
-
-    .form-card {
+    .box {
+      max-width: 440px;
       width: 100%;
-      max-width: 520px;
-      background: var(--card-bg);
-      border-radius: 18px;
-      box-shadow: 0 20px 40px rgba(17, 24, 39, 0.08);
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .form-banner {
-      background: #111827;
-      color: #ffffff;
-      padding: 24px 28px;
-      position: relative;
-      border-bottom: 5px solid var(--lime);
-    }
-
-    .form-banner h1 {
-      margin: 0 0 6px;
-      font-size: 20px;
-      font-weight: 800;
-    }
-
-    .form-banner p {
-      margin: 0;
-      font-size: 13.5px;
-      color: #d1d5db;
-    }
-
-    form {
-      padding: 26px 28px 30px;
-    }
-
-    .field {
-      margin-bottom: 18px;
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: #374151;
-    }
-
-    label span.req {
-      color: #dc2626;
-    }
-
-    input[type="text"],
-    input[type="file"] {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1.5px solid #d1d5db;
-      border-radius: 10px;
-      font-size: 14px;
-      font-family: inherit;
-      transition: border-color 0.15s, box-shadow 0.15s;
       background: #ffffff;
-    }
-
-    input[type="text"]:focus {
-      outline: none;
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(13, 155, 58, 0.15);
-    }
-
-    .photo-upload-box {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 12px;
-      border: 1.5px dashed #9ca3af;
-      border-radius: 12px;
-      background: #f9fafb;
-    }
-
-    .photo-preview {
-      width: 74px;
-      height: 82px;
-      border-radius: 12px;
-      border: 2px solid #111827;
-      background: #e5e7eb;
-      overflow: hidden;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #6b7280;
-      font-size: 11px;
+      border-radius: 16px;
+      padding: 32px 26px;
       text-align: center;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      border-top: 5px solid #a4ec1d;
     }
-
-    .photo-preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .photo-input-wrap {
-      flex: 1;
-    }
-
-    .photo-input-wrap small {
-      display: block;
-      margin-top: 6px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .btn-submit {
-      width: 100%;
-      padding: 13px 18px;
-      border: none;
-      border-radius: 10px;
-      background: #111827;
-      color: var(--lime);
-      font-size: 15px;
+    h1 {
+      margin: 12px 0 8px;
+      font-size: 19px;
       font-weight: 800;
-      cursor: pointer;
-      transition: background 0.15s, transform 0.1s;
-      margin-top: 6px;
     }
-
-    .btn-submit:hover {
-      background: #1f2937;
-    }
-
-    .btn-submit:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .alert {
-      padding: 14px 16px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      margin-bottom: 18px;
-      display: none;
-    }
-
-    .alert.error {
-      display: block;
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-    }
-
-    .alert.success {
-      display: block;
-      background: #f0fdf4;
-      color: #166534;
-      border: 1px solid #bbf7d0;
-    }
-
-    .success-card {
-      display: none;
-      padding: 32px 28px;
-      text-align: center;
-    }
-
-    .success-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: #dcfce7;
-      color: #16a34a;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      font-weight: 800;
-      margin-bottom: 14px;
-    }
-
-    .success-summary {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 18px;
-      text-align: left;
-      font-size: 13.5px;
-      margin: 18px 0 22px;
-      line-height: 1.7;
-    }
-
-    .btn-again {
-      background: var(--lime);
-      color: #111827;
-      border: none;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-weight: 800;
+    p {
+      margin: 0;
       font-size: 14px;
-      cursor: pointer;
-    }
-
-    footer {
-      text-align: center;
-      padding: 16px;
-      font-size: 12px;
-      color: var(--muted);
+      color: #4b5563;
+      line-height: 1.5;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div id="headerLogo"></div>
-      <div>
-        <div class="brand-title">PT SARANA SUKSES SEJAHTERA</div>
-        <div class="brand-sub">Portal Pengajuan ID Card Karyawan</div>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <div class="form-card">
-      <div class="form-banner">
-        <h1>Formulir Data ID Card</h1>
-        <p>Silakan lengkapi data diri Anda untuk pembuatan ID Card perusahaan.</p>
-      </div>
-
-      <form id="idcardForm">
-        <div id="formAlert" class="alert"></div>
-
-        <div class="field">
-          <label for="nama">Nama Lengkap <span class="req">*</span></label>
-          <input type="text" id="nama" name="nama" placeholder="Contoh: NUR AZIZAH FAUZIYAH" required />
-        </div>
-
-        <div class="field">
-          <label for="jabatan">Jabatan <span class="req">*</span></label>
-          <input type="text" id="jabatan" name="jabatan" placeholder="Contoh: ADMIN HCGA" required />
-        </div>
-
-        <div class="field">
-          <label for="departemen">Departemen <span class="req">*</span></label>
-          <input type="text" id="departemen" name="departemen" placeholder="Contoh: HCGA" required />
-        </div>
-
-        <div class="field">
-          <label for="nik">NIK (Nomor Induk Karyawan) <span class="req">*</span></label>
-          <input type="text" id="nik" name="nik" placeholder="Contoh: 1261040145" required />
-        </div>
-
-        <div class="field">
-          <label for="foto">Foto Karyawan</label>
-          <div class="photo-upload-box">
-            <div class="photo-preview" id="photoPreview">
-              <span>Preview<br/>Foto</span>
-            </div>
-            <div class="photo-input-wrap">
-              <input type="file" id="foto" name="foto" accept="image/png,image/jpeg,image/webp" />
-              <small>Format JPG, PNG, atau WEBP (maks. 5 MB). Disarankan rasio 3:4 atau 1:1.</small>
-            </div>
-          </div>
-        </div>
-
-        <button type="submit" class="btn-submit" id="submitBtn">Kirim Data ID Card</button>
-      </form>
-
-      <div id="successView" class="success-card">
-        <div class="success-icon">✓</div>
-        <h2 style="margin: 0 0 6px;">Data Berhasil Dikirim!</h2>
-        <p style="margin: 0; color: #4b5563; font-size: 14px;">
-          Data ID Card Anda telah tersimpan dan menunggu proses verifikasi & pencetakan oleh Admin.
-        </p>
-        <div class="success-summary" id="successSummary"></div>
-        <button type="button" class="btn-again" id="btnAgain">Isi Formulir Baru</button>
-      </div>
-    </div>
-  </main>
-
-  <footer>
-    &copy; 2026 PT Sarana Sukses Sejahtera &bull; Utamakan Keselamatan dan Kesehatan Kerja
-  </footer>
-
+  <div class="box">
+    <div id="logo"></div>
+    <h1>Formulir Pengajuan Ditutup</h1>
+    <p>Halaman pengisian formulir ID Card publik sudah dinonaktifkan dan tidak digunakan lagi. Silakan hubungi bagian HR / Admin perusahaan.</p>
+  </div>
   <script src="/card-renderer.js"></script>
   <script>
-    document.getElementById('headerLogo').innerHTML = window.IdCardRenderer.getCompanyLogoSvg(38);
-
-    const form = document.getElementById('idcardForm');
-    const formAlert = document.getElementById('formAlert');
-    const fotoInput = document.getElementById('foto');
-    const photoPreview = document.getElementById('photoPreview');
-    const submitBtn = document.getElementById('submitBtn');
-    const successView = document.getElementById('successView');
-    const successSummary = document.getElementById('successSummary');
-    const btnAgain = document.getElementById('btnAgain');
-
-    fotoInput.addEventListener('change', () => {
-      const file = fotoInput.files[0];
-      if (!file) {
-        photoPreview.innerHTML = '<span>Preview<br/>Foto</span>';
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        photoPreview.innerHTML = `<img src="${e.target.result}" alt="Preview Foto" />`;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      formAlert.className = 'alert';
-      formAlert.textContent = '';
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Mengirim...';
-
-      try {
-        const fd = new FormData(form);
-        const res = await fetch('/api/cards', {
-          method: 'POST',
-          body: fd
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error || 'Terjadi kesalahan saat mengirim data.');
-        }
-
-        const c = data.card;
-        successSummary.innerHTML = `
-          <div><strong>Nama:</strong> ${c.nama}</div>
-          <div><strong>Jabatan:</strong> ${c.jabatan}</div>
-          <div><strong>Departemen:</strong> ${c.departemen}</div>
-          <div><strong>NIK:</strong> ${c.nik}</div>
-        `;
-        form.style.display = 'none';
-        successView.style.display = 'block';
-      } catch (err) {
-        formAlert.className = 'alert error';
-        formAlert.textContent = err.message;
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Kirim Data ID Card';
-      }
-    });
-
-    btnAgain.addEventListener('click', () => {
-      form.reset();
-      photoPreview.innerHTML = '<span>Preview<br/>Foto</span>';
-      formAlert.className = 'alert';
-      successView.style.display = 'none';
-      form.style.display = 'block';
-    });
+    document.getElementById('logo').innerHTML = window.IdCardRenderer.getCompanyLogoSvg(56);
   </script>
 </body>
 </html>
