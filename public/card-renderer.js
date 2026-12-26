@@ -72,13 +72,7 @@ function renderSignatureAndStamp(settings = {}) {
 function getPlaceholderPhotoSvg() {
   return `
     <svg viewBox="0 0 120 130" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#c9ebfc"/>
-          <stop offset="100%" stop-color="#f0f9ff"/>
-        </linearGradient>
-      </defs>
-      <rect width="120" height="130" fill="url(#skyGrad)"/>
+      <rect width="120" height="130" fill="#dff2fc"/>
       <path d="M40 34 C40 27, 48 22, 56 24 C60 17, 74 17, 78 25 C86 25, 92 31, 90 38 C90 43, 84 46, 78 46 L44 46 C37 46, 34 40, 40 34 Z" fill="#ffffff"/>
       <path d="M0 95 Q35 78 72 95 T120 92 L120 130 L0 130 Z" fill="#b4cc66"/>
       <path d="M0 105 Q50 88 120 104 L120 130 L0 130 Z" fill="#82a024"/>
@@ -181,23 +175,17 @@ function renderIdCardBack(settings = {}) {
 
   return `
     <div class="idcard-back-frame">
-      <!-- Green Curved Corner Accents -->
+      <!-- Green Curved Corner Accents (solid colors so print & screen match identically) -->
       <svg class="idcard-back-bg" viewBox="0 0 324 514" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="limeWave" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#84cc16"/>
-            <stop offset="100%" stop-color="#bef264"/>
-          </linearGradient>
-        </defs>
         <!-- Top-left corner wave -->
-        <path d="M0,0 L95,0 C55,25 25,65 0,115 Z" fill="url(#limeWave)" opacity="0.85"/>
-        <path d="M0,0 L65,0 C35,20 15,50 0,85 Z" fill="#65a30d" opacity="0.45"/>
+        <path d="M0,0 L95,0 C55,25 25,65 0,115 Z" fill="#b5ef55"/>
+        <path d="M0,0 L65,0 C35,20 15,50 0,85 Z" fill="#84cc16"/>
         <!-- Top-right corner wave -->
-        <path d="M324,0 L229,0 C269,25 299,65 324,115 Z" fill="url(#limeWave)" opacity="0.85"/>
-        <path d="M324,0 L259,0 C289,20 309,50 324,85 Z" fill="#65a30d" opacity="0.45"/>
+        <path d="M324,0 L229,0 C269,25 299,65 324,115 Z" fill="#b5ef55"/>
+        <path d="M324,0 L259,0 C289,20 309,50 324,85 Z" fill="#84cc16"/>
         <!-- Bottom wave -->
-        <path d="M0,455 C85,492 239,492 324,455 L324,514 L0,514 Z" fill="url(#limeWave)" opacity="0.85"/>
-        <path d="M0,478 C95,505 229,505 324,478 L324,514 L0,514 Z" fill="#65a30d" opacity="0.45"/>
+        <path d="M0,455 C85,492 239,492 324,455 L324,514 L0,514 Z" fill="#b5ef55"/>
+        <path d="M0,478 C95,505 229,505 324,478 L324,514 L0,514 Z" fill="#84cc16"/>
       </svg>
 
       <div class="idcard-back-content">
