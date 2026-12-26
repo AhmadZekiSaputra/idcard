@@ -575,9 +575,13 @@ app.use((err, req, res, next) => {
   next();
 });
 
-app.listen(PORT, () => {
-  console.log(`Server ID Card berjalan di http://localhost:${PORT}`);
-  console.log(`- Mode Penyimpanan    : ${useSupabase ? 'Supabase (Postgres + Storage)' : 'Lokal (JSON + folder uploads)'}`);
-  console.log(`- Halaman Form Publik : http://localhost:${PORT}/`);
-  console.log(`- Halaman Admin       : http://localhost:${PORT}/admin`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server ID Card berjalan di http://localhost:${PORT}`);
+    console.log(`- Mode Penyimpanan    : ${useSupabase ? 'Supabase (Postgres + Storage)' : 'Lokal (JSON + folder uploads)'}`);
+    console.log(`- Halaman Form Publik : http://localhost:${PORT}/`);
+    console.log(`- Halaman Admin       : http://localhost:${PORT}/admin`);
+  });
+}
+
+module.exports = app;
