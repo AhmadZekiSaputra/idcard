@@ -1,5 +1,5 @@
 /* =========================================================
-   LOCKED COLOR PALETTE (Konsisten di Portal & Print)
+   LOCKED COLOR PALETTE & SCALE (Konsisten di Portal & Print)
    ========================================================= */
 :root {
   --idc-black: #000000;
@@ -10,9 +10,13 @@
   --idc-lime-bar: #a4ec1d;
   --idc-safety-green: #0c7e29;
   --idc-photo-bg: linear-gradient(180deg, #dff2fc 0%, #c8e9fa 65%, #9fd347 100%);
+
+  /* Base CR80 (54mm x 85.6mm) scaled cleanly at 6x */
+  --idc-base-w: 324px;
+  --idc-base-h: 513.6px;
+  --idc-scale: 1;
 }
 
-/* Kunci warna & cegah browser mengubah warna di semua elemen ID Card */
 .idcard-sheet,
 .idcard-sheet *,
 .idcard-frame,
@@ -25,45 +29,62 @@
   color-adjust: exact !important;
 }
 
-/* Exact ID Card Front & Back Styling (CR80 Portrait 54mm x 85.6mm scaled cleanly) */
 .idcard-sheet {
-  display: inline-flex;
-  gap: 18px;
+  display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
+  gap: 18px;
   justify-content: center;
   align-items: flex-start;
   background-color: transparent;
+  width: 100%;
   max-width: 100%;
   box-sizing: border-box;
 }
 
+/* Slot responsif: ukuran layout mengikuti --idc-scale agar sejajar dengan preview */
 .idcard-print-slot {
   display: inline-block;
   flex-shrink: 0;
-  width: 324px;
-  height: 513.6px;
+  width: calc(var(--idc-base-w) * var(--idc-scale));
+  height: calc(var(--idc-base-h) * var(--idc-scale));
+  aspect-ratio: 54 / 85.6;
   position: relative;
+  overflow: hidden;
+  background-color: var(--idc-black) !important;
+  box-sizing: border-box;
+}
+
+.idcard-print-slot--back {
+  background-color: var(--idc-white) !important;
+}
+
+.idcard-frame,
+.idcard-back-frame {
+  width: var(--idc-base-w);
+  height: var(--idc-base-h);
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-family: 'Montserrat', 'Segoe UI', Arial, Helvetica, sans-serif;
+  transform: scale(var(--idc-scale));
+  transform-origin: top left;
 }
 
 .idcard-frame {
-  width: 324px;
-  /* 54mm * 6 = 324px */
-  height: 513.6px;
-  /* 85.6mm * 6 = 513.6px */
   background-color: var(--idc-black) !important;
-  padding: 11px;
-  box-sizing: border-box;
-  position: relative;
+  padding: 10px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-  flex-shrink: 0;
-  font-family: 'Montserrat', 'Segoe UI', Arial, Helvetica, sans-serif;
 }
 
 /* FRONT CARD */
 .idcard-front {
   width: 100%;
   height: 100%;
+  margin: 0;
   background-color: var(--idc-white) !important;
+  box-sizing: border-box;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -73,12 +94,21 @@
 
 .idcard-front-top-bg {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 280px;
+  top: -2px;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: 294px;
+  max-width: none;
+  object-fit: cover;
   z-index: 0;
   pointer-events: none;
+}
+
+.idcard-front-top-bg svg,
+.idcard-front-top-bg img {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .idcard-front-content {
@@ -190,8 +220,8 @@
   align-items: flex-end;
   padding: 0 2px 2px;
   box-sizing: border-box;
-  margin-top: 26px;
-  margin-bottom: 4px;
+  margin-top: auto;
+  margin-bottom: 10px;
 }
 
 .idcard-pjo-block {
@@ -309,16 +339,9 @@
 
 /* BACK CARD */
 .idcard-back-frame {
-  width: 324px;
-  height: 513.6px;
   background-color: var(--idc-white) !important;
   border: 1px solid var(--idc-border-gray) !important;
-  box-sizing: border-box;
-  position: relative;
-  overflow: hidden;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
-  flex-shrink: 0;
-  font-family: 'Montserrat', 'Segoe UI', Arial, Helvetica, sans-serif;
 }
 
 .idcard-back-bg {
@@ -326,6 +349,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
   z-index: 0;
   pointer-events: none;
 }
@@ -410,38 +434,26 @@
 }
 
 /* =========================================================
-   SCREEN RESPONSIVE PREVIEW (Tablet & HP)
+   SCREEN RESPONSIVE PREVIEW (Sejajar seperti di Modal Preview)
    ========================================================= */
-@media screen and (max-width: 740px) {
+@media screen and (max-width: 820px) {
   .idcard-sheet {
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .idcard-print-slot {
-    width: 275px;
-    height: 436px;
-    overflow: hidden;
-  }
-
-  .idcard-frame,
-  .idcard-back-frame {
-    transform: scale(0.8487);
-    transform-origin: top left;
+    gap: 12px;
+    --idc-scale: 0.85;
   }
 }
 
-@media screen and (max-width: 360px) {
-  .idcard-print-slot {
-    width: 243px;
-    height: 385.2px;
+@media screen and (max-width: 640px) {
+  .idcard-sheet {
+    gap: 10px;
+    --idc-scale: 0.46;
   }
+}
 
-  .idcard-frame,
-  .idcard-back-frame {
-    transform: scale(0.75);
-    transform-origin: top left;
+@media screen and (max-width: 420px) {
+  .idcard-sheet {
+    gap: 8px;
+    --idc-scale: 0.42;
   }
 }
 
@@ -454,7 +466,6 @@
     margin: 8mm;
   }
 
-  /* Diperbaiki dari `- {` menjadi `* {` */
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
@@ -484,7 +495,7 @@
   .print-grid-a4 {
     display: flex !important;
     flex-wrap: wrap !important;
-    gap: 6mm 12mm !important;
+    gap: 6mm 10mm !important;
     justify-content: center !important;
     align-content: flex-start !important;
   }
@@ -494,46 +505,48 @@
     flex-direction: row !important;
     flex-wrap: nowrap !important;
     gap: 5mm !important;
+    width: auto !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
+    --idc-scale: 0.6766;
   }
 
+  /* Ukuran slot tepat CR80 (54mm x 85.6mm) agar proporsi identik dengan preview */
   .idcard-print-slot {
-    width: 58mm !important;
-    height: 92mm !important;
+    width: 54mm !important;
+    height: 85.6mm !important;
+    aspect-ratio: auto !important;
     overflow: hidden !important;
-    position: relative !important;
+    box-shadow: none !important;
+  }
+
+  .idcard-print-slot--back {
+    background-color: var(--idc-white) !important;
   }
 
   .idcard-frame,
   .idcard-back-frame {
-    box-shadow: none !important;
     width: 324px !important;
     height: 513.6px !important;
     transform: scale(0.6766) !important;
     transform-origin: top left !important;
+    box-shadow: none !important;
     margin: 0 !important;
   }
 
   .idcard-frame {
+    padding: 10px !important;
     background-color: var(--idc-black) !important;
   }
 
   .idcard-front {
-    background-color: var(--idc-white) !important;
-  }
-
-  .idcard-photo-box {
-    background: var(--idc-photo-bg) !important;
-    border-color: var(--idc-black) !important;
-  }
-
-  .idcard-front-bottom-bar {
-    background-color: var(--idc-lime-bar) !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    box-shadow: inset 0 0 0 1px var(--idc-black) !important;
   }
 
   .idcard-back-frame {
-    background-color: var(--idc-white) !important;
     border: 1px solid var(--idc-border-gray) !important;
   }
 }
