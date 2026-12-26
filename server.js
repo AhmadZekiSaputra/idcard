@@ -25,9 +25,10 @@ const supabase = useSupabase
   ? createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } })
   : null;
 
-// Local directories (used in local fallback mode & for public static assets)
-const DATA_DIR = path.join(__dirname, 'data');
-const UPLOADS_DIR = path.join(__dirname, 'uploads');
+// Local directories (use /tmp on Vercel if Supabase env is not set yet)
+const WRITABLE_BASE = process.env.VERCEL ? '/tmp' : __dirname;
+const DATA_DIR = path.join(WRITABLE_BASE, 'data');
+const UPLOADS_DIR = path.join(WRITABLE_BASE, 'uploads');
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
 if (!fs.existsSync(PUBLIC_DIR)) fs.mkdirSync(PUBLIC_DIR, { recursive: true });
