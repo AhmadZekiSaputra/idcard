@@ -428,25 +428,12 @@
           <div class="stat-label">Total Data ID Card</div>
           <div class="stat-val" id="statTotal">0</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">Menunggu Verifikasi / Cetak</div>
-          <div class="stat-val" id="statPending" style="color: #b45309;">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Disetujui / Siap Cetak</div>
-          <div class="stat-val" id="statApproved" style="color: #15803d;">0</div>
-        </div>
       </div>
 
       <!-- Toolbar -->
       <div class="toolbar">
         <div class="toolbar-filters">
           <input type="text" id="searchInput" placeholder="Cari Nama, NIK, Jabatan, atau Departemen..." />
-          <select id="filterStatus">
-            <option value="">Semua Status</option>
-            <option value="pending">Pending</option>
-            <option value="approved">Approved</option>
-          </select>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button type="button" class="btn btn-outline" id="btnBulkPrint" disabled>Cetak Terpilih (0)</button>
@@ -465,12 +452,11 @@
               <th>Jabatan</th>
               <th>Departemen</th>
               <th>NIK</th>
-              <th>Status</th>
               <th style="width: 220px;">Aksi</th>
             </tr>
           </thead>
           <tbody id="cardsTbody">
-            <tr><td colspan="8" style="text-align: center; padding: 28px; color: #6b7280;">Memuat data...</td></tr>
+            <tr><td colspan="7" style="text-align: center; padding: 28px; color: #6b7280;">Memuat data...</td></tr>
           </tbody>
         </table>
       </div>
@@ -503,13 +489,6 @@
             <div class="field">
               <label for="editNik">NIK</label>
               <input type="text" id="editNik" required />
-            </div>
-            <div class="field">
-              <label for="editStatus">Status</label>
-              <select id="editStatus">
-                <option value="pending">Pending</option>
-                <option value="approved">Approved (Siap Cetak)</option>
-              </select>
             </div>
             <div class="field">
               <label for="editFoto">Ganti Foto Karyawan (opsional)</label>
@@ -663,10 +642,8 @@
 
     async function loadCards() {
       const search = document.getElementById('searchInput').value.trim();
-      const status = document.getElementById('filterStatus').value;
       const params = new URLSearchParams();
       if (search) params.set('search', search);
-      if (status) params.set('status', status);
 
       const res = await fetch('/api/cards?' + params.toString());
       if (res.status === 401) return checkAuth();
@@ -678,14 +655,12 @@
 
     function updateStats() {
       document.getElementById('statTotal').textContent = allCards.length;
-      document.getElementById('statPending').textContent = allCards.filter((c) => c.status === 'pending').length;
-      document.getElementById('statApproved').textContent = allCards.filter((c) => c.status === 'approved').length;
     }
 
     function renderTable() {
       const tbody = document.getElementById('cardsTbody');
       if (!allCards.length) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 28px; color: #6b7280;">Belum ada data ID Card.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 28px; color: #6b7280;">Belum ada data ID Card.</td></tr>';
         return;
       }
 
@@ -694,9 +669,6 @@
         const thumb = c.foto
           ? `<img class="thumb" src="${c.foto}" alt="${c.nama}" />`
           : `<div class="thumb" style="display:flex;align-items:center;justify-content:center;font-size:10px;color:#6b7280;">No Foto</div>`;
-        const badge = c.status === 'approved'
-          ? '<span class="badge badge-approved">Approved</span>'
-          : '<span class="badge badge-pending">Pending</span>';
 
         return `
           <tr>
@@ -706,7 +678,6 @@
             <td>${c.jabatan}</td>
             <td>${c.departemen}</td>
             <td><code>${c.nik}</code></td>
-            <td>${badge}</td>
             <td>
               <div class="actions-cell">
                 <button class="btn btn-green btn-sm" onclick="openPreview('${c.id}')">Cetak</button>
@@ -741,7 +712,6 @@
     });
 
     document.getElementById('searchInput').addEventListener('input', loadCards);
-    document.getElementById('filterStatus').addEventListener('change', loadCards);
 
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -751,7 +721,6 @@
       document.getElementById('editModalTitle').textContent = 'Tambah ID Card Baru';
       document.getElementById('editId').value = '';
       document.getElementById('editForm').reset();
-      document.getElementById('editStatus').value = 'approved';
       editTempFotoDataUrl = '';
       updateEditPreview();
       openModal('editModal');
@@ -766,7 +735,6 @@
       document.getElementById('editJabatan').value = card.jabatan;
       document.getElementById('editDepartemen').value = card.departemen;
       document.getElementById('editNik').value = card.nik;
-      document.getElementById('editStatus').value = card.status || 'approved';
       document.getElementById('editFoto').value = '';
       editTempFotoDataUrl = card.foto || '';
       updateEditPreview();
@@ -807,7 +775,6 @@
       fd.append('jabatan', document.getElementById('editJabatan').value);
       fd.append('departemen', document.getElementById('editDepartemen').value);
       fd.append('nik', document.getElementById('editNik').value);
-      fd.append('status', document.getElementById('editStatus').value);
       const file = document.getElementById('editFoto').files[0];
       if (file) fd.append('foto', file);
 
@@ -819,15 +786,6 @@
       if (!res.ok) {
         alert(data.error || 'Gagal menyimpan data.');
         return;
-      }
-
-      // If newly created by admin as approved, update status if needed
-      if (!id && data.card && document.getElementById('editStatus').value === 'approved') {
-        await fetch(`/api/cards/${data.card.id}`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ status: 'approved' })
-        });
       }
 
       closeModal('editModal');
