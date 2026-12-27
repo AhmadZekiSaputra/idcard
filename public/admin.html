@@ -484,7 +484,7 @@
     <header class="topbar">
       <div class="topbar-left">
         <div id="topLogo"></div>
-        <div>
+        <div class="topbar-title-group">
           <div style="font-weight: 800; font-size: 15px;">ADMIN PANEL — ID CARD</div>
           <div style="font-size: 12px; color: #9ca3af;">PT Sarana Sukses Sejahtera</div>
         </div>
@@ -705,9 +705,10 @@
   <script src="/card-renderer.js"></script>
   <script>
     const R = window.IdCardRenderer;
+    const LOGO_ASSET_URL = '/assets/logo.png';
 
-    document.getElementById('loginLogo').innerHTML = R.getCompanyLogoSvg(44);
-    document.getElementById('topLogo').innerHTML = R.getCompanyLogoSvg(38);
+    document.getElementById('loginLogo').innerHTML = renderLogoImg(76);
+    document.getElementById('topLogo').innerHTML = renderLogoImg(56);
 
     let allCards = [];
     let currentSettings = {};
