@@ -185,10 +185,41 @@
       border-bottom: 4px solid var(--lime);
     }
 
+    .topbar {
+      padding: 6px 24px;
+    }
+
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 6px;
+      /* mepet ke judul */
+    }
+
+    #topLogo {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+    }
+
+    #topLogo img,
+    #topLogo svg,
+    .brand-logo-img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain;
+      display: block;
+    }
+
+    .topbar-title-group {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1.15;
     }
 
     .topbar-actions {
@@ -415,43 +446,6 @@
 
     .print-only-area {
       display: none;
-    }
-
-    .topbar {
-      padding: 10px 24px;
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      /* mepet ke judul */
-    }
-
-    #topLogo {
-      width: 40px;
-      height: 40px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 0;
-    }
-
-    #topLogo img,
-    #topLogo svg,
-    .brand-logo-img {
-      width: 100% !important;
-      height: 100% !important;
-      object-fit: contain;
-      display: block;
-    }
-
-    .topbar-title-group {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      line-height: 1.15;
     }
   </style>
 </head>
@@ -711,22 +705,9 @@
   <script src="/card-renderer.js"></script>
   <script>
     const R = window.IdCardRenderer;
-    const LOGO_ASSET_URL = '/assets/logo.png'; // sesuaikan nama file di folder assets
 
-    function renderLogoImg(size, alt = 'Logo PT Sarana Sukses Sejahtera') {
-      return `
-    <img
-      class="brand-logo-img"
-      src="${LOGO_ASSET_URL}"
-      alt="${alt}"
-      style="width:${size}px;height:${size}px;object-fit:contain;display:block;"
-      onerror="this.onerror=null;this.outerHTML=(window.IdCardRenderer?.getCompanyLogoSvg?.(${size}) || '')"
-    />
-  `;
-    }
-
-    document.getElementById('loginLogo').innerHTML = renderLogoImg(76);
-    document.getElementById('topLogo').innerHTML = renderLogoImg(56);
+    document.getElementById('loginLogo').innerHTML = R.getCompanyLogoSvg(44);
+    document.getElementById('topLogo').innerHTML = R.getCompanyLogoSvg(38);
 
     let allCards = [];
     let currentSettings = {};
