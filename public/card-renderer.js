@@ -1,5 +1,7 @@
 // Shared ID Card Renderer (Front & Back) matching PT SARANA SUKSES SEJAHTERA design
 
+const DEFAULT_COMPANY_LOGO_ASSET = '/assets/logo.png';
+
 function escapeHtml(str) {
   return String(str || '')
     .replace(/&/g, '&amp;')
@@ -9,7 +11,7 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-// Red Gear + Green SSS Logo SVG
+// Red Gear + Green SSS Logo SVG (fallback)
 function getCompanyLogoSvg(size = 64) {
   const teeth = [];
   const numTeeth = 16;
@@ -31,6 +33,23 @@ function getCompanyLogoSvg(size = 64) {
       <circle cx="50" cy="50" r="8.5" fill="#0d9b3a" stroke="#dc1e1e" stroke-width="3"/>
       <text x="50" y="53.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="10" fill="#dc1e1e">S</text>
     </svg>
+  `;
+}
+
+// Company logo from asset with automatic SVG fallback
+function getCompanyLogoAssetHtml(size = 64, settings = {}, extraClass = '') {
+  const logoSrc = settings.logoImage || DEFAULT_COMPANY_LOGO_ASSET;
+  const classAttr = extraClass ? ` ${escapeHtml(extraClass)}` : '';
+  const fallbackCall = `window.IdCardRenderer?.getCompanyLogoSvg?.(${Number(size) || 64}) || ''`;
+
+  return `
+    <img
+      src="${escapeHtml(logoSrc)}"
+      alt="Logo Perusahaan"
+      class="idcard-company-logo-img${classAttr}"
+      style="width:${size}px;height:${size}px;object-fit:contain;display:block;"
+      onerror="this.onerror=null;this.outerHTML=(${fallbackCall})"
+    />
   `;
 }
 
@@ -112,7 +131,7 @@ function renderIdCardFront(card, settings = {}) {
 
         <div class="idcard-front-content">
           <div class="idcard-logo-top">
-            ${getCompanyLogoSvg(64)}
+            ${getCompanyLogoAssetHtml(64, settings)}
           </div>
           <div class="idcard-company-title">${escapeHtml(companyName)}</div>
 
@@ -206,7 +225,7 @@ function renderIdCardBack(settings = {}) {
 
         <div class="idcard-back-footer">
           <div class="idcard-back-logo">
-            ${getCompanyLogoSvg(50)}
+            ${getCompanyLogoAssetHtml(50, settings, 'idcard-back-logo')}
           </div>
           <div class="idcard-back-company">${escapeHtml(companyName)}</div>
           <div class="idcard-back-office">
@@ -223,5 +242,6 @@ function renderIdCardBack(settings = {}) {
 window.IdCardRenderer = {
   renderFront: renderIdCardFront,
   renderBack: renderIdCardBack,
-  getCompanyLogoSvg
+  getCompanyLogoSvg,
+  getCompanyLogoAssetHtml
 };
