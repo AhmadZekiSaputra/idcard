@@ -450,7 +450,7 @@
 }
 
 /* =========================================================
-   PRINT STYLES - Locked CR80 (54mm x 85.6mm) in A4 Landscape
+   PRINT STYLES - Ukuran 7cm x 9.1cm (70mm x 91mm)
    ========================================================= */
 @media print {
   @page {
@@ -458,7 +458,6 @@
     margin: 8mm;
   }
 
-  /* Diperbaiki dari `- {` menjadi `* {` */
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
@@ -503,7 +502,7 @@
   }
 
   .idcard-print-slot {
-    width: 57.5mm !important;
+    width: 70mm !important;
     height: 91mm !important;
     overflow: hidden !important;
     position: relative !important;
@@ -513,17 +512,42 @@
   .idcard-back-frame {
     width: 324px !important;
     height: 513.6px !important;
-    transform: scale(0.6697) !important;
+    transform: scale(0.8166, 0.6697) !important;
     transform-origin: top left !important;
     margin: 0 !important;
   }
 
   .idcard-frame {
-    background-color: var(--idc-black) !important;
+    background: #000000 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    mix-blend-mode: normal !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   .idcard-front {
-    background-color: var(--idc-white) !important;
+    background: #ffffff !important;
+    opacity: 1 !important;
+    filter: none !important;
+    overflow: hidden !important;
+    isolation: isolate !important;
+    mix-blend-mode: normal !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .idcard-front-top-bg {
+    left: -2px !important;
+    width: calc(100% + 4px) !important;
+    opacity: 1 !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+
+  .idcard-front-content {
+    opacity: 1 !important;
+    background: transparent !important;
   }
 
   .idcard-photo-box {
@@ -540,51 +564,57 @@
     border: 1px solid var(--idc-border-gray) !important;
   }
 
-  @media print {
-    .idcard-frame {
-      background: #000000 !important;
-      border: 0 !important;
-      overflow: hidden !important;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
-
-    .idcard-front {
-      background: #ffffff !important;
-      opacity: 1 !important;
-      filter: none !important;
-      overflow: hidden !important;
-      isolation: isolate !important;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
-
-    .idcard-front-top-bg {
-      left: -2px !important;
-      width: calc(100% + 4px) !important;
-      opacity: 1 !important;
-      filter: none !important;
-    }
-
-    .idcard-front-content {
-      opacity: 1 !important;
-      background: transparent !important;
-    }
-
-    .idcard-frame,
-    .idcard-front,
-    .idcard-front-top-bg {
-      mix-blend-mode: normal !important;
-    }
-  }
-
-  .idcard-rules-list {
-    text-align: justify;
-  }
-
+  .idcard-rules-list,
   .idcard-back-attention {
     text-align: justify;
   }
+}
+
+@media print {
+  .idcard-frame {
+    background: #000000 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .idcard-front {
+    background: #ffffff !important;
+    opacity: 1 !important;
+    filter: none !important;
+    overflow: hidden !important;
+    isolation: isolate !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .idcard-front-top-bg {
+    left: -2px !important;
+    width: calc(100% + 4px) !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .idcard-front-content {
+    opacity: 1 !important;
+    background: transparent !important;
+  }
+
+  .idcard-frame,
+  .idcard-front,
+  .idcard-front-top-bg {
+    mix-blend-mode: normal !important;
+  }
+}
+
+.idcard-rules-list {
+  text-align: justify;
+}
+
+.idcard-back-attention {
+  text-align: justify;
+}
 }
 
 .idcard-rules-list,
