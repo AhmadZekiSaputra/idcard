@@ -499,7 +499,7 @@
   }
 
   .idcard-print-slot {
-    width: 70mm !important;
+    width: 57.5mm !important;
     height: 91mm !important;
     overflow: hidden !important;
     position: relative !important;
@@ -507,10 +507,9 @@
 
   .idcard-frame,
   .idcard-back-frame {
-    box-shadow: none !important;
     width: 324px !important;
     height: 513.6px !important;
-    transform: scale(0.8166, 0.6697) !important;
+    transform: scale(0.6697) !important;
     transform-origin: top left !important;
     margin: 0 !important;
   }
