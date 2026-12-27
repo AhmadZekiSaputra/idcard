@@ -715,9 +715,7 @@
 
     document.getElementById('loginLogo').innerHTML =
       `<img class="brand-logo-img" src="${LOGO_ASSET_URL}" alt="Logo PT Sarana Sukses Sejahtera" style="width:64px;height:64px;object-fit:contain;display:block;" onerror="this.outerHTML=window.IdCardRenderer.getCompanyLogoSvg(94)" />`;
-
-    document.getElementById('topLogo').innerHTML =
-      `<img class="brand-logo-img" src="${LOGO_ASSET_URL}" alt="Logo PT Sarana Sukses Sejahtera" style="width:56px;height:56px;object-fit:contain;display:block;" onerror="this.outerHTML=window.IdCardRenderer.getCompanyLogoSvg(86)" />`;
+    document.getElementById('topLogo').innerHTML = renderLogoImg(56);
 
     let allCards = [];
     let currentSettings = {};
