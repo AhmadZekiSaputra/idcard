@@ -70,6 +70,13 @@
       color: var(--muted);
     }
 
+    #loginLogo {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .field {
       margin-bottom: 15px;
     }
@@ -151,16 +158,6 @@
       font-size: 12.5px;
     }
 
-    .login-hint {
-      margin-top: 14px;
-      padding: 10px 12px;
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 12px;
-      color: #4b5563;
-    }
-
     .alert-err {
       background: #fef2f2;
       color: #991b1b;
@@ -176,7 +173,7 @@
     .topbar {
       background: var(--dark);
       color: #ffffff;
-      padding: 12px 24px;
+      padding: 6px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -185,15 +182,10 @@
       border-bottom: 4px solid var(--lime);
     }
 
-    .topbar {
-      padding: 6px 24px;
-    }
-
     .topbar-left {
       display: flex;
       align-items: center;
       gap: 6px;
-      /* mepet ke judul */
     }
 
     #topLogo {
@@ -337,28 +329,18 @@
       display: block;
     }
 
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-
-    .badge-pending {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .badge-approved {
-      background: #dcfce7;
-      color: #166534;
-    }
-
     .actions-cell {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
+    }
+
+    .actions-cell button,
+    #btnPrintNow,
+    #btnBulkPrint {
+      position: relative;
+      z-index: 2;
+      pointer-events: auto;
     }
 
     /* MODAL */
@@ -446,6 +428,7 @@
 
     .print-only-area {
       display: none;
+      pointer-events: none;
     }
   </style>
 </head>
@@ -498,7 +481,6 @@
     </header>
 
     <div class="container">
-      <!-- Stats -->
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-label">Total Data ID Card</div>
@@ -506,7 +488,6 @@
         </div>
       </div>
 
-      <!-- Toolbar -->
       <div class="toolbar">
         <div class="toolbar-filters">
           <input type="text" id="searchInput" placeholder="Cari Nama, NIK, Jabatan, atau Departemen..." />
@@ -517,7 +498,6 @@
         </div>
       </div>
 
-      <!-- Table -->
       <div class="table-card">
         <table>
           <thead>
@@ -614,7 +594,7 @@
     </div>
   </div>
 
-  <!-- MODAL: KEAMANAN AKUN (GANTI USERNAME & PASSWORD) -->
+  <!-- MODAL: KEAMANAN AKUN -->
   <div id="securityModal" class="modal-backdrop no-print">
     <div class="modal" style="max-width: 440px;">
       <div class="modal-header">
@@ -704,8 +684,27 @@
 
   <script src="/card-renderer.js"></script>
   <script>
-    const R = window.IdCardRenderer;
-    const LOGO_ASSET_URL = '/assets/logo.png';
+    const LOGO_ASSET_URL = '/assets/logo.png'; // sesuaikan nama file di folder assets
+
+    function getRenderer() {
+      const renderer = window.IdCardRenderer;
+      if (!renderer) {
+        console.error('card-renderer.js belum termuat (window.IdCardRenderer undefined).');
+      }
+      return renderer;
+    }
+
+    function renderLogoImg(size, alt = 'Logo PT Sarana Sukses Sejahtera') {
+      return `
+        <img
+          class="brand-logo-img"
+          src="${LOGO_ASSET_URL}"
+          alt="${alt}"
+          style="width:${size}px;height:${size}px;object-fit:contain;display:block;"
+          onerror="this.onerror=null;this.outerHTML=(window.IdCardRenderer?.getCompanyLogoSvg?.(${size}) || '')"
+        />
+      `;
+    }
 
     document.getElementById('loginLogo').innerHTML = renderLogoImg(76);
     document.getElementById('topLogo').innerHTML = renderLogoImg(56);
@@ -803,9 +802,9 @@
             <td><code>${c.nik}</code></td>
             <td>
               <div class="actions-cell">
-                <button class="btn btn-green btn-sm" onclick="openPreview('${c.id}')">Cetak</button>
-                <button class="btn btn-outline btn-sm" onclick="openEdit('${c.id}')">Edit</button>
-                <button class="btn btn-danger btn-sm" onclick="deleteCard('${c.id}')">Hapus</button>
+                <button type="button" class="btn btn-green btn-sm" onclick="openPreview('${c.id}')">Cetak</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openEdit('${c.id}')">Edit</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteCard('${c.id}')">Hapus</button>
               </div>
             </td>
           </tr>
@@ -850,7 +849,7 @@
     });
 
     window.openEdit = function (id) {
-      const card = allCards.find((c) => c.id === id);
+      const card = allCards.find((c) => String(c.id) === String(id));
       if (!card) return;
       document.getElementById('editModalTitle').textContent = 'Edit ID Card';
       document.getElementById('editId').value = card.id;
@@ -865,6 +864,8 @@
     };
 
     function updateEditPreview() {
+      const renderer = getRenderer();
+      if (!renderer || typeof renderer.renderFront !== 'function') return;
       const previewCard = {
         nama: document.getElementById('editNama').value || 'NAMA KARYAWAN',
         jabatan: document.getElementById('editJabatan').value || 'JABATAN',
@@ -872,7 +873,7 @@
         nik: document.getElementById('editNik').value || '0000000000',
         foto: editTempFotoDataUrl
       };
-      document.getElementById('editLivePreview').innerHTML = R.renderFront(previewCard, currentSettings);
+      document.getElementById('editLivePreview').innerHTML = renderer.renderFront(previewCard, currentSettings);
     }
 
     ['editNama', 'editJabatan', 'editDepartemen', 'editNik'].forEach((id) => {
@@ -926,19 +927,23 @@
 
     // PREVIEW & PRINT (Back on Left, Front on Right, locked inside .idcard-print-slot)
     function renderCardPairHtml(card, side = 'both') {
+      const renderer = getRenderer();
+      if (!renderer || typeof renderer.renderFront !== 'function' || typeof renderer.renderBack !== 'function') {
+        return '<div style="padding:16px;color:#991b1b;">Renderer ID Card belum siap.</div>';
+      }
       let html = '<div class="idcard-sheet">';
       if (side === 'both' || side === 'back') {
-        html += `<div class="idcard-print-slot">${R.renderBack(currentSettings)}</div>`;
+        html += `<div class="idcard-print-slot">${renderer.renderBack(currentSettings)}</div>`;
       }
       if (side === 'both' || side === 'front') {
-        html += `<div class="idcard-print-slot">${R.renderFront(card, currentSettings)}</div>`;
+        html += `<div class="idcard-print-slot">${renderer.renderFront(card, currentSettings)}</div>`;
       }
       html += '</div>';
       return html;
     }
 
     window.openPreview = function (id) {
-      activePreviewCard = allCards.find((c) => c.id === id);
+      activePreviewCard = allCards.find((c) => String(c.id) === String(id));
       if (!activePreviewCard) return;
       document.getElementById('previewModalTitle').textContent = `Preview & Cetak — ${activePreviewCard.nama}`;
       renderPreviewStage();
