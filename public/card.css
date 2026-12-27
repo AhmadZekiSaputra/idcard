@@ -441,7 +441,473 @@
 }
 
 /* =========================================================
-   PRINT STYLES (A4 Portrait, 66mm x 91mm)
+   LOCKED COLOR PALETTE (Konsisten di Portal & Print)
+   ========================================================= */
+:root {
+  --idc-black: #000000;
+  --idc-white: #ffffff;
+  --idc-text-dark: #111111;
+  --idc-text-muted: #1f2937;
+  --idc-border-gray: #d1d5db;
+  --idc-lime-bar: #a4ec1d;
+  --idc-safety-green: #0c7e29;
+  --idc-photo-bg: linear-gradient(180deg, #dff2fc 0%, #c8e9fa 65%, #9fd347 100%);
+}
+
+/* Kunci warna & cegah browser mengubah warna di semua elemen ID Card */
+.idcard-sheet,
+.idcard-sheet *,
+.idcard-frame,
+.idcard-frame *,
+.idcard-back-frame,
+.idcard-back-frame * {
+  color-scheme: light !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  color-adjust: exact !important;
+}
+
+/* Exact ID Card Front & Back Styling (6cm x 8cm scaled cleanly) */
+.idcard-sheet {
+  display: inline-flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: transparent;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.idcard-print-slot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 324px;
+  height: 432px;
+  position: relative;
+}
+
+.idcard-frame {
+  width: 324px;
+  height: 432px;
+  background-color: var(--idc-black) !important;
+  padding: 9px;
+  box-sizing: border-box;
+  position: relative;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+  font-family: 'Montserrat', 'Segoe UI', Arial, Helvetica, sans-serif;
+}
+
+/* FRONT CARD */
+.idcard-front {
+  width: 100%;
+  height: 100%;
+  background-color: var(--idc-white) !important;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.idcard-front-top-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 230px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.idcard-front-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 10px 10px;
+  box-sizing: border-box;
+}
+
+.idcard-logo-top {
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+  flex-shrink: 0;
+}
+
+.idcard-logo-top img,
+.idcard-logo-top svg,
+.idcard-company-logo-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  display: block;
+}
+
+.idcard-company-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--idc-black) !important;
+  letter-spacing: 0.3px;
+  text-align: center;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  line-height: 1.15;
+}
+
+.idcard-photo-box {
+  width: 106px;
+  height: 112px;
+  border-radius: 18px;
+  border: 2.5px solid var(--idc-black) !important;
+  background: var(--idc-photo-bg) !important;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 7px;
+  box-sizing: border-box;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.idcard-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.idcard-employee-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--idc-black) !important;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  text-align: center;
+  border-bottom: 1.5px solid var(--idc-black) !important;
+  padding-bottom: 2px;
+  margin-bottom: 6px;
+  max-width: 96%;
+  word-break: break-word;
+}
+
+.idcard-details-table {
+  width: 86%;
+  font-size: 9.4px;
+  font-weight: 700;
+  color: var(--idc-text-dark) !important;
+  line-height: 1.42;
+  margin-bottom: 2px;
+}
+
+.idcard-detail-row {
+  display: flex;
+  align-items: baseline;
+}
+
+.idcard-detail-label {
+  width: 84px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.idcard-detail-colon {
+  width: 12px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.idcard-detail-value {
+  flex: 1;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  word-break: break-word;
+}
+
+.idcard-front-footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 2px 2px;
+  box-sizing: border-box;
+  margin-top: auto;
+  margin-bottom: 6px;
+}
+
+.idcard-pjo-block {
+  width: 54%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.idcard-pjo-title {
+  font-size: 6.8px;
+  font-weight: 500;
+  color: var(--idc-black) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1px;
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+
+.idcard-pjo-sig-area {
+  position: relative;
+  height: 44px;
+  width: 124px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.idcard-sig-composite {
+  position: relative;
+  width: 128px;
+  height: 44px;
+}
+
+.idcard-stamp-img {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-32%);
+  top: 3px;
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+  z-index: 1;
+}
+
+.idcard-ttd-img {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-58%);
+  top: -2px;
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  z-index: 2;
+}
+
+.idcard-ttd-default {
+  height: 48px;
+  clip-path: inset(0 0 18% 0);
+}
+
+.idcard-pjo-name {
+  font-size: 7.8px;
+  font-weight: 500;
+  color: var(--idc-black) !important;
+  text-transform: uppercase;
+  margin-top: 1px;
+  letter-spacing: 0.2px;
+}
+
+.idcard-safety-block {
+  width: 46%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.idcard-safety-icon {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 2px;
+}
+
+.idcard-safety-text {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 7px;
+  font-weight: 700;
+  color: var(--idc-safety-green) !important;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.idcard-front-bottom-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 9px;
+  background-color: var(--idc-lime-bar) !important;
+  z-index: 2;
+}
+
+/* BACK CARD */
+.idcard-back-frame {
+  width: 324px;
+  height: 432px;
+  background-color: var(--idc-white) !important;
+  border: 1px solid var(--idc-border-gray) !important;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+  flex-shrink: 0;
+  font-family: 'Montserrat', 'Segoe UI', Arial, Helvetica, sans-serif;
+}
+
+.idcard-back-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.idcard-back-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 40px 22px 14px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.idcard-back-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--idc-black) !important;
+  background-color: var(--idc-white) !important;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  margin-top: -2px;
+  margin-bottom: 5px;
+  position: relative;
+  z-index: 2;
+}
+
+.idcard-rules-list {
+  font-size: 7.05px;
+  line-height: 1.15;
+  color: var(--idc-text-dark) !important;
+  background-color: var(--idc-white) !important;
+  text-align: justify;
+  text-justify: inter-word;
+  padding: 1px 3px;
+  position: relative;
+  z-index: 2;
+}
+
+.idcard-rules-list p {
+  margin: 0 0 2.5px 0;
+}
+
+.idcard-back-attention {
+  margin-top: 2px;
+  margin-bottom: 4px;
+  padding: 2px 3px;
+  font-size: 7.05px;
+  color: var(--idc-text-dark) !important;
+  background-color: var(--idc-white) !important;
+  line-height: 1.18;
+  text-align: justify;
+  text-justify: inter-word;
+  position: relative;
+  z-index: 2;
+}
+
+.idcard-back-attention strong {
+  font-style: italic;
+  display: block;
+}
+
+.idcard-back-attention em {
+  font-style: italic;
+}
+
+.idcard-back-footer {
+  margin-top: auto;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.idcard-back-logo {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+  flex-shrink: 0;
+}
+
+.idcard-back-logo img,
+.idcard-back-logo svg {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  display: block;
+}
+
+.idcard-back-company {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--idc-text-dark) !important;
+  text-transform: uppercase;
+  margin-bottom: 1px;
+}
+
+.idcard-back-office {
+  font-size: 6.5px;
+  color: var(--idc-text-muted) !important;
+  line-height: 1.25;
+}
+
+/* =========================================================
+   SCREEN RESPONSIVE PREVIEW (Tablet & HP)
+   ========================================================= */
+@media screen and (max-width: 740px) {
+  .idcard-sheet {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .idcard-print-slot {
+    width: 270px;
+    height: 360px;
+    overflow: hidden;
+  }
+
+  .idcard-frame,
+  .idcard-back-frame {
+    transform: scale(0.8333);
+    transform-origin: top left;
+  }
+}
+
+/* =========================================================
+   PRINT STYLES (A4 Portrait, 6cm x 8cm)
    ========================================================= */
 @media print {
   @page {
@@ -494,8 +960,8 @@
   }
 
   .idcard-print-slot {
-    width: 66mm !important;
-    height: 91mm !important;
+    width: 60mm !important;
+    height: 80mm !important;
     overflow: hidden !important;
     position: relative !important;
   }
@@ -503,8 +969,8 @@
   .idcard-frame,
   .idcard-back-frame {
     width: 324px !important;
-    height: 513.6px !important;
-    transform: scale(0.7699, 0.6697) !important;
+    height: 432px !important;
+    transform: scale(0.7, 0.7) !important;
     transform-origin: top left !important;
     margin: 0 !important;
   }
