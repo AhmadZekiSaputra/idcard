@@ -529,8 +529,8 @@
   }
 
   .idcard-print-slot {
-    width: 66mm !important;
-    height: 91mm !important;
+    width: 60mm !important;
+    height: 88mm !important;
     overflow: hidden !important;
     position: relative !important;
   }
