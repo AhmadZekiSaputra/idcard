@@ -477,7 +477,7 @@
 }
 
 /* =========================================================
-   PRINT STYLES (A4 Portrait, 15mm x 13.33mm / 6/4cm x 8/6cm)
+   PRINT STYLES (A4 Portrait, 6.4 cm x 8.6 cm)
    ========================================================= */
 @media print {
   @page {
@@ -514,7 +514,7 @@
   .print-grid-a4 {
     display: flex !important;
     flex-wrap: wrap !important;
-    gap: 6mm 12mm !important;
+    gap: 6mm 10mm !important;
     justify-content: center !important;
     align-content: flex-start !important;
   }
@@ -530,10 +530,8 @@
   }
 
   .idcard-print-slot {
-    width: calc(60mm / 4) !important;
-    /* 6/4 cm = 15mm */
-    height: calc(80mm / 6) !important;
-    /* 8/6 cm ≈ 13.33mm */
+    width: 64mm !important;
+    height: 86mm !important;
     overflow: hidden !important;
     position: relative !important;
   }
@@ -542,7 +540,7 @@
   .idcard-back-frame {
     width: 324px !important;
     height: 513.6px !important;
-    transform: scale(0.1757, 0.0981) !important;
+    transform: scale(0.7466, 0.6328) !important;
     transform-origin: top left !important;
     margin: 0 !important;
   }
