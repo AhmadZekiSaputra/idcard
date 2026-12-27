@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,7 +19,9 @@
       --muted: #6b7280;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -109,15 +112,44 @@
       transition: opacity 0.15s, transform 0.1s;
     }
 
-    .btn:hover { opacity: 0.92; }
-    .btn:active { transform: scale(0.99); }
+    .btn:hover {
+      opacity: 0.92;
+    }
 
-    .btn-primary { background: var(--dark); color: var(--lime); }
-    .btn-lime { background: var(--lime); color: var(--dark); }
-    .btn-green { background: var(--green); color: #ffffff; }
-    .btn-outline { background: #ffffff; color: var(--dark); border: 1.5px solid #d1d5db; }
-    .btn-danger { background: #dc2626; color: #ffffff; }
-    .btn-sm { padding: 6px 10px; font-size: 12.5px; }
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--dark);
+      color: var(--lime);
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      color: var(--dark);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--dark);
+      border: 1.5px solid #d1d5db;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12.5px;
+    }
 
     .login-hint {
       margin-top: 14px;
@@ -228,7 +260,11 @@
       font-size: 13.5px;
     }
 
-    .toolbar-filters input { min-width: 220px; flex: 1; max-width: 340px; }
+    .toolbar-filters input {
+      min-width: 220px;
+      flex: 1;
+      max-width: 340px;
+    }
 
     /* TABLE */
     .table-card {
@@ -244,7 +280,8 @@
       font-size: 13.5px;
     }
 
-    th, td {
+    th,
+    td {
       padding: 12px 14px;
       text-align: left;
       border-bottom: 1px solid var(--border);
@@ -277,8 +314,15 @@
       font-weight: 700;
     }
 
-    .badge-pending { background: #fef3c7; color: #92400e; }
-    .badge-approved { background: #dcfce7; color: #166534; }
+    .badge-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-approved {
+      background: #dcfce7;
+      color: #166534;
+    }
 
     .actions-cell {
       display: flex;
@@ -299,7 +343,9 @@
       overflow-y: auto;
     }
 
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      display: flex;
+    }
 
     .modal {
       background: #ffffff;
@@ -341,7 +387,9 @@
     }
 
     @media (max-width: 760px) {
-      .edit-grid { grid-template-columns: 1fr; }
+      .edit-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .preview-pane {
@@ -370,6 +418,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- LOGIN VIEW -->
@@ -410,7 +459,6 @@
         </div>
       </div>
       <div class="topbar-actions">
-        <button type="button" class="btn btn-outline btn-sm" id="btnSecurity">Keamanan Akun</button>
         <button type="button" class="btn btn-outline btn-sm" id="btnSettings">Pengaturan Template</button>
         <button type="button" class="btn btn-danger btn-sm" id="btnLogout">Logout</button>
       </div>
@@ -451,7 +499,9 @@
             </tr>
           </thead>
           <tbody id="cardsTbody">
-            <tr><td colspan="7" style="text-align: center; padding: 28px; color: #6b7280;">Memuat data...</td></tr>
+            <tr>
+              <td colspan="7" style="text-align: center; padding: 28px; color: #6b7280;">Memuat data...</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -496,8 +546,10 @@
           </form>
 
           <div class="preview-pane">
-            <div style="font-size: 12px; font-weight: 700; color: #4b5563; margin-bottom: 10px;">LIVE PREVIEW DEPAN</div>
-            <div id="editLivePreview" style="transform: scale(0.85); transform-origin: top center; margin-bottom: -70px;"></div>
+            <div style="font-size: 12px; font-weight: 700; color: #4b5563; margin-bottom: 10px;">LIVE PREVIEW DEPAN
+            </div>
+            <div id="editLivePreview"
+              style="transform: scale(0.85); transform-origin: top center; margin-bottom: -70px;"></div>
           </div>
         </div>
       </div>
@@ -762,7 +814,7 @@
       openModal('editModal');
     });
 
-    window.openEdit = function(id) {
+    window.openEdit = function (id) {
       const card = allCards.find((c) => c.id === id);
       if (!card) return;
       document.getElementById('editModalTitle').textContent = 'Edit ID Card';
@@ -828,7 +880,7 @@
       loadCards();
     });
 
-    window.deleteCard = async function(id) {
+    window.deleteCard = async function (id) {
       if (!confirm('Yakin ingin menghapus data ID Card ini?')) return;
       const res = await fetch(`/api/cards/${id}`, { method: 'DELETE' });
       if (res.ok) {
@@ -850,7 +902,7 @@
       return html;
     }
 
-    window.openPreview = function(id) {
+    window.openPreview = function (id) {
       activePreviewCard = allCards.find((c) => c.id === id);
       if (!activePreviewCard) return;
       document.getElementById('previewModalTitle').textContent = `Preview & Cetak — ${activePreviewCard.nama}`;
@@ -962,4 +1014,5 @@
     checkAuth();
   </script>
 </body>
+
 </html>
