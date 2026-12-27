@@ -346,56 +346,44 @@
   z-index: 1;
   width: 100%;
   height: 100%;
-  padding: 52px 24px 20px;
+  padding: 58px 22px 24px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
 }
 
 .idcard-back-title {
-  font-size: 14.5px;
+  font-size: 15.5px;
   font-weight: 800;
   color: var(--idc-black) !important;
-  background-color: var(--idc-white) !important;
   text-align: center;
   text-decoration: underline;
   text-underline-offset: 3px;
-  letter-spacing: 0.6px;
-  padding: 2px 8px;
-  margin-top: -4px;
-  margin-bottom: 7px;
-  position: relative;
-  z-index: 2;
+  letter-spacing: 0.5px;
+  margin-top: 8px;
+  margin-bottom: 10px;
 }
 
 .idcard-rules-list {
-  font-size: 7.55px;
-  line-height: 1.2;
+  font-size: 8.1px;
+  line-height: 1.26;
   color: var(--idc-text-dark) !important;
-  background-color: var(--idc-white) !important;
   text-align: justify;
   text-justify: inter-word;
-  padding: 2px 4px;
-  position: relative;
-  z-index: 2;
 }
 
 .idcard-rules-list p {
-  margin: 0 0 3px 0;
+  margin: 0 0 4px 0;
 }
 
 .idcard-back-attention {
-  margin-top: 3px;
-  margin-bottom: 8px;
-  padding: 3px 4px;
-  font-size: 7.55px;
+  margin-top: 6px;
+  margin-bottom: 6px;
+  font-size: 8px;
   color: var(--idc-text-dark) !important;
-  background-color: var(--idc-white) !important;
-  line-height: 1.22;
+  line-height: 1.28;
   text-align: justify;
   text-justify: inter-word;
-  position: relative;
-  z-index: 2;
 }
 
 .idcard-back-attention strong {
@@ -408,25 +396,23 @@
 }
 
 .idcard-back-footer {
-  margin-top: 6px;
-  margin-bottom: 44px;
+  margin-top: auto;
+  margin-bottom: 34px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-top: 2px;
-  padding-bottom: 2px;
+  padding-bottom: 4px;
   position: relative;
   z-index: 2;
 }
 
 .idcard-back-logo {
-  width: 64px;
-  height: 64px;
+  width: 76px;
+  height: 76px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 0;
   margin-bottom: 2px;
   flex-shrink: 0;
 }
@@ -441,7 +427,7 @@
 
 .idcard-back-company {
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--idc-text-dark) !important;
   text-transform: uppercase;
@@ -449,7 +435,7 @@
 }
 
 .idcard-back-office {
-  font-size: 7px;
+  font-size: 7.3px;
   color: var(--idc-text-muted) !important;
   line-height: 1.3;
 }
