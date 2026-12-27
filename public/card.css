@@ -441,43 +441,7 @@
 }
 
 /* =========================================================
-   SCREEN RESPONSIVE PREVIEW (Tablet & HP)
-   ========================================================= */
-@media screen and (max-width: 740px) {
-  .idcard-sheet {
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .idcard-print-slot {
-    width: 275px;
-    height: 436px;
-    overflow: hidden;
-  }
-
-  .idcard-frame,
-  .idcard-back-frame {
-    transform: scale(0.8487);
-    transform-origin: top left;
-  }
-}
-
-@media screen and (max-width: 360px) {
-  .idcard-print-slot {
-    width: 243px;
-    height: 385.2px;
-  }
-
-  .idcard-frame,
-  .idcard-back-frame {
-    transform: scale(0.75);
-    transform-origin: top left;
-  }
-}
-
-/* =========================================================
-   PRINT STYLES (A4 Landscape, 66mm x 91mm)
+   PRINT STYLES (A4 Portrait, 66mm x 91mm)
    ========================================================= */
 @media print {
   @page {
@@ -514,23 +478,24 @@
   .print-grid-a4 {
     display: flex !important;
     flex-wrap: wrap !important;
-    gap: 6mm 12mm !important;
+    gap: 6mm 10mm !important;
     justify-content: center !important;
     align-content: flex-start !important;
   }
 
   .idcard-sheet {
-    display: inline-flex !important;
+    display: flex !important;
     flex-direction: row !important;
-    flex-wrap: nowrap !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
     gap: 5mm !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
 
   .idcard-print-slot {
-    width: 60mm !important;
-    height: 88mm !important;
+    width: 66mm !important;
+    height: 91mm !important;
     overflow: hidden !important;
     position: relative !important;
   }
