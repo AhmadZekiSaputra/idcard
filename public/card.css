@@ -346,7 +346,7 @@
   z-index: 1;
   width: 100%;
   height: 100%;
-  padding: 76px 26px 28px;
+  padding: 52px 24px 20px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -361,16 +361,16 @@
   text-decoration: underline;
   text-underline-offset: 3px;
   letter-spacing: 0.6px;
-  padding: 2px 6px;
-  margin-top: 0;
-  margin-bottom: 8px;
+  padding: 2px 8px;
+  margin-top: -4px;
+  margin-bottom: 7px;
   position: relative;
   z-index: 2;
 }
 
 .idcard-rules-list {
-  font-size: 7.7px;
-  line-height: 1.24;
+  font-size: 7.55px;
+  line-height: 1.2;
   color: var(--idc-text-dark) !important;
   background-color: var(--idc-white) !important;
   text-align: justify;
@@ -381,17 +381,17 @@
 }
 
 .idcard-rules-list p {
-  margin: 0 0 3.5px 0;
+  margin: 0 0 3px 0;
 }
 
 .idcard-back-attention {
-  margin-top: 4px;
-  margin-bottom: 6px;
+  margin-top: 3px;
+  margin-bottom: 8px;
   padding: 3px 4px;
-  font-size: 7.7px;
+  font-size: 7.55px;
   color: var(--idc-text-dark) !important;
   background-color: var(--idc-white) !important;
-  line-height: 1.25;
+  line-height: 1.22;
   text-align: justify;
   text-justify: inter-word;
   position: relative;
@@ -408,21 +408,21 @@
 }
 
 .idcard-back-footer {
-  margin-top: auto;
-  margin-bottom: 58px;
+  margin-top: 6px;
+  margin-bottom: 44px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-top: 4px;
+  padding-top: 2px;
   padding-bottom: 2px;
   position: relative;
   z-index: 2;
 }
 
 .idcard-back-logo {
-  width: 76px;
-  height: 76px;
+  width: 64px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -607,5 +607,3 @@
     text-justify: inter-word;
   }
 }
-
-```[cite: 3]
