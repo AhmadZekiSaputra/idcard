@@ -577,4 +577,12 @@
       mix-blend-mode: normal !important;
     }
   }
+
+  .idcard-rules-list {
+    text-align: justify;
+  }
+
+  .idcard-back-attention {
+    text-align: justify;
+  }
 }
