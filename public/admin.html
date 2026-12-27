@@ -673,9 +673,13 @@
 
   <script src="/card-renderer.js"></script>
   <script>
-    const R = window.IdCardRenderer;
-    document.getElementById('loginLogo').innerHTML = R.getCompanyLogoSvg(44);
-    document.getElementById('topLogo').innerHTML = R.getCompanyLogoSvg(38);
+    const LOGO_ASSET_URL = '/assets/logo.png'; // sesuaikan nama file di folder assets
+
+    document.getElementById('loginLogo').innerHTML =
+      `<img class="brand-logo-img" src="${LOGO_ASSET_URL}" alt="Logo PT Sarana Sukses Sejahtera" style="width:44px;height:44px;" onerror="this.outerHTML=window.IdCardRenderer.getCompanyLogoSvg(44)" />`;
+
+    document.getElementById('topLogo').innerHTML =
+      `<img class="brand-logo-img" src="${LOGO_ASSET_URL}" alt="Logo PT Sarana Sukses Sejahtera" style="width:38px;height:38px;" onerror="this.outerHTML=window.IdCardRenderer.getCompanyLogoSvg(38)" />`;
 
     let allCards = [];
     let currentSettings = {};
