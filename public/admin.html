@@ -459,7 +459,14 @@
         </div>
       </div>
       <div class="topbar-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="btnSecurity"></button>
+        <!-- Sembunyikan tombol di topbar -->
+        <button type="button" class="btn btn-outline btn-sm" id="btnSecurity" style="display: none;"></button>
 
+        <!-- Sembunyikan blok modal keamanan (tambahkan style="display: none;" pada div terluar modal tersebut) -->
+        <div class="modal" id="modalSecurity" style="display: none;">
+          ...
+        </div>
         <button type="button" class="btn btn-outline btn-sm" id="btnSettings">Pengaturan Template</button>
         <button type="button" class="btn btn-danger btn-sm" id="btnLogout">Logout</button>
       </div>
@@ -582,6 +589,40 @@
     </div>
   </div>
 
+  <!-- MODAL: KEAMANAN AKUN (GANTI USERNAME & PASSWORD) -->
+  <div id="securityModal" class="modal-backdrop no-print">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-header">
+        <h2>Keamanan Akun Admin</h2>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('securityModal')">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <div id="secError" class="alert-err"></div>
+        <form id="securityForm">
+          <div class="field">
+            <label for="secCurrentPass">Password Saat Ini</label>
+            <input type="password" id="secCurrentPass" required />
+          </div>
+          <div class="field">
+            <label for="secNewUser">Username Baru</label>
+            <input type="text" id="secNewUser" minlength="3" required />
+          </div>
+          <div class="field">
+            <label for="secNewPass">Password Baru (min. 6 karakter)</label>
+            <input type="password" id="secNewPass" minlength="6" required />
+          </div>
+          <div class="field">
+            <label for="secConfirmPass">Konfirmasi Password Baru</label>
+            <input type="password" id="secConfirmPass" minlength="6" required />
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 16px;">
+            <button type="submit" class="btn btn-primary" style="flex: 1;">Simpan Perubahan</button>
+            <button type="button" class="btn btn-outline" onclick="closeModal('securityModal')">Batal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL: PENGATURAN TEMPLATE -->
   <div id="settingsModal" class="modal-backdrop no-print">
