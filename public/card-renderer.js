@@ -12,7 +12,7 @@ function escapeHtml(str) {
 }
 
 // Red Gear + Green SSS Logo SVG (fallback)
-function getCompanyLogoSvg(size = 86) {
+function getCompanyLogoSvg(size = 96) {
   const teeth = [];
   const numTeeth = 16;
   for (let i = 0; i < numTeeth; i++) {
@@ -37,10 +37,10 @@ function getCompanyLogoSvg(size = 86) {
 }
 
 // Company logo from asset with automatic SVG fallback
-function getCompanyLogoAssetHtml(size = 86, settings = {}, extraClass = '') {
+function getCompanyLogoAssetHtml(size = 96, settings = {}, extraClass = '') {
   const logoSrc = settings.logoImage || DEFAULT_COMPANY_LOGO_ASSET;
   const classAttr = extraClass ? ` ${escapeHtml(extraClass)}` : '';
-  const fallbackCall = `window.IdCardRenderer?.getCompanyLogoSvg?.(${Number(size) || 86}) || ''`;
+  const fallbackCall = `window.IdCardRenderer?.getCompanyLogoSvg?.(${Number(size) || 96}) || ''`;
 
   return `
     <img
@@ -131,7 +131,7 @@ function renderIdCardFront(card, settings = {}) {
 
         <div class="idcard-front-content">
           <div class="idcard-logo-top">
-            ${getCompanyLogoAssetHtml(86, settings)}
+            ${getCompanyLogoAssetHtml(96, settings)}
           </div>
           <div class="idcard-company-title">${escapeHtml(companyName)}</div>
 
@@ -225,7 +225,7 @@ function renderIdCardBack(settings = {}) {
 
         <div class="idcard-back-footer">
           <div class="idcard-back-logo">
-            ${getCompanyLogoAssetHtml(60, settings, 'idcard-back-logo')}
+            ${getCompanyLogoAssetHtml(76, settings, 'idcard-back-logo')}
           </div>
           <div class="idcard-back-company">${escapeHtml(companyName)}</div>
           <div class="idcard-back-office">
