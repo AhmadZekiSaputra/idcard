@@ -89,17 +89,27 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 12px 12px 14px;
+  padding: 8px 12px 12px;
   box-sizing: border-box;
 }
 
 .idcard-logo-top {
-  width: 64px;
-  height: 64px;
+  width: 96px;
+  height: 96px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 5px;
+  margin-bottom: 2px;
+  flex-shrink: 0;
+}
+
+.idcard-logo-top img,
+.idcard-logo-top svg,
+.idcard-company-logo-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  display: block;
 }
 
 .idcard-company-title {
@@ -109,13 +119,13 @@
   letter-spacing: 0.3px;
   text-align: center;
   text-transform: uppercase;
-  margin-bottom: 11px;
+  margin-bottom: 6px;
   line-height: 1.15;
 }
 
 .idcard-photo-box {
-  width: 124px;
-  height: 132px;
+  width: 116px;
+  height: 118px;
   border-radius: 22px;
   border: 2.8px solid var(--idc-black) !important;
   background: var(--idc-photo-bg) !important;
@@ -123,9 +133,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   box-sizing: border-box;
   position: relative;
+  flex-shrink: 0;
 }
 
 .idcard-photo-box img {
@@ -144,7 +155,7 @@
   text-align: center;
   border-bottom: 1.6px solid var(--idc-black) !important;
   padding-bottom: 2px;
-  margin-bottom: 9px;
+  margin-bottom: 7px;
   max-width: 96%;
   word-break: break-word;
 }
@@ -154,7 +165,7 @@
   font-size: 10.2px;
   font-weight: 700;
   color: var(--idc-text-dark) !important;
-  line-height: 1.6;
+  line-height: 1.48;
   margin-bottom: 4px;
 }
 
@@ -190,8 +201,8 @@
   align-items: flex-end;
   padding: 0 2px 2px;
   box-sizing: border-box;
-  margin-top: 26px;
-  margin-bottom: 4px;
+  margin-top: auto;
+  margin-bottom: 6px;
 }
 
 .idcard-pjo-block {
@@ -214,7 +225,7 @@
 
 .idcard-pjo-sig-area {
   position: relative;
-  height: 54px;
+  height: 52px;
   width: 130px;
   display: flex;
   align-items: center;
@@ -222,7 +233,7 @@
 }
 
 .idcard-pjo-sig-img {
-  max-height: 52px;
+  max-height: 50px;
   max-width: 126px;
   object-fit: contain;
   position: relative;
@@ -232,7 +243,7 @@
 .idcard-sig-composite {
   position: relative;
   width: 136px;
-  height: 54px;
+  height: 52px;
 }
 
 .idcard-stamp-img {
@@ -240,7 +251,7 @@
   left: 50%;
   transform: translateX(-32%);
   top: 4px;
-  height: 46px;
+  height: 44px;
   width: auto;
   object-fit: contain;
   mix-blend-mode: multiply;
@@ -253,7 +264,7 @@
   left: 50%;
   transform: translateX(-58%);
   top: -2px;
-  height: 54px;
+  height: 52px;
   width: auto;
   object-fit: contain;
   mix-blend-mode: multiply;
@@ -261,7 +272,7 @@
 }
 
 .idcard-ttd-default {
-  height: 60px;
+  height: 58px;
   clip-path: inset(0 0 18% 0);
 }
 
@@ -335,7 +346,7 @@
   z-index: 1;
   width: 100%;
   height: 100%;
-  padding: 42px 22px 16px;
+  padding: 34px 22px 14px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -349,26 +360,29 @@
   text-decoration: underline;
   text-underline-offset: 3px;
   letter-spacing: 0.5px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .idcard-rules-list {
-  font-size: 8.6px;
-  line-height: 1.36;
+  font-size: 8.3px;
+  line-height: 1.3;
   color: var(--idc-text-dark) !important;
-  text-align: left;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .idcard-rules-list p {
-  margin: 0 0 6px 0;
+  margin: 0 0 4.5px 0;
 }
 
 .idcard-back-attention {
-  margin-top: 5px;
-  margin-bottom: 4px;
-  font-size: 8.4px;
+  margin-top: 4px;
+  margin-bottom: 2px;
+  font-size: 8.2px;
   color: var(--idc-text-dark) !important;
-  line-height: 1.35;
+  line-height: 1.3;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .idcard-back-attention strong {
@@ -382,20 +396,32 @@
 
 .idcard-back-footer {
   margin-top: auto;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-bottom: 6px;
+  padding-bottom: 4px;
   position: relative;
   z-index: 2;
 }
 
 .idcard-back-logo {
-  width: 50px;
-  height: 50px;
-  margin-bottom: 4px;
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 3px;
+  flex-shrink: 0;
+}
+
+.idcard-back-logo img,
+.idcard-back-logo svg {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  display: block;
 }
 
 .idcard-back-company {
@@ -449,6 +475,9 @@
   }
 }
 
+/* =========================================================
+   PRINT STYLES (A4 Landscape, 66mm x 91mm)
+   ========================================================= */
 @media print {
   @page {
     size: A4 landscape;
@@ -519,8 +548,6 @@
     border: 0 !important;
     overflow: hidden !important;
     mix-blend-mode: normal !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
   }
 
   .idcard-front {
@@ -530,8 +557,6 @@
     overflow: hidden !important;
     isolation: isolate !important;
     mix-blend-mode: normal !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
   }
 
   .idcard-front-top-bg {
@@ -563,59 +588,7 @@
 
   .idcard-rules-list,
   .idcard-back-attention {
-    text-align: justify;
+    text-align: justify !important;
+    text-justify: inter-word;
   }
-}
-
-@media print {
-  .idcard-frame {
-    background: #000000 !important;
-    border: 0 !important;
-    overflow: hidden !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-
-  .idcard-front {
-    background: #ffffff !important;
-    opacity: 1 !important;
-    filter: none !important;
-    overflow: hidden !important;
-    isolation: isolate !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-
-  .idcard-front-top-bg {
-    left: -2px !important;
-    width: calc(100% + 4px) !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
-
-  .idcard-front-content {
-    opacity: 1 !important;
-    background: transparent !important;
-  }
-
-  .idcard-frame,
-  .idcard-front,
-  .idcard-front-top-bg {
-    mix-blend-mode: normal !important;
-  }
-}
-
-.idcard-rules-list {
-  text-align: justify;
-}
-
-.idcard-back-attention {
-  text-align: justify;
-}
-}
-
-.idcard-rules-list,
-.idcard-back-attention {
-  text-align: justify !important;
-  text-justify: inter-word;
 }
