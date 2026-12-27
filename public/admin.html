@@ -713,8 +713,19 @@
     const R = window.IdCardRenderer;
     const LOGO_ASSET_URL = '/assets/logo.png'; // sesuaikan nama file di folder assets
 
-    document.getElementById('loginLogo').innerHTML =
-      `<img class="brand-logo-img" src="${LOGO_ASSET_URL}" alt="Logo PT Sarana Sukses Sejahtera" style="width:64px;height:64px;object-fit:contain;display:block;" onerror="this.outerHTML=window.IdCardRenderer.getCompanyLogoSvg(94)" />`;
+    function renderLogoImg(size, alt = 'Logo PT Sarana Sukses Sejahtera') {
+      return `
+    <img
+      class="brand-logo-img"
+      src="${LOGO_ASSET_URL}"
+      alt="${alt}"
+      style="width:${size}px;height:${size}px;object-fit:contain;display:block;"
+      onerror="this.onerror=null;this.outerHTML=(window.IdCardRenderer?.getCompanyLogoSvg?.(${size}) || '')"
+    />
+  `;
+    }
+
+    document.getElementById('loginLogo').innerHTML = renderLogoImg(76);
     document.getElementById('topLogo').innerHTML = renderLogoImg(56);
 
     let allCards = [];
